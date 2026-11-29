@@ -7,7 +7,8 @@
  * (বাকি ৳১০,০০০-এর বেশি, ৭ দিন কালেকশন নেই, স্টক কম/শেষ, ডেলিভারি বাকি,
  * সাপ্লায়ার দেনা বেশি, ড্যামেজ বাকি) — তারপর fcmTokens-এ জমা থাকা প্রতিটি
  * ডিভাইসে FCM দিয়ে একটা সারাংশ মেসেজ পাঠায়। অ্যাডমিন পায় পুরো ব্যবসার
- * অ্যালার্ট, SR পায় শুধু নিজের পার্টির অ্যালার্ট (অ্যাপের isMyParty নিয়মেই)।
+ * অ্যালার্ট, SR পায় সব পার্টির বাকি ও কালেকশন অ্যালার্ট; ডেলিভারি শুধু নিজেরটা,
+ * সাপ্লায়ার/ড্যামেজ শুধু অ্যাডমিনের।
  *
  * চালানো: FIREBASE_SERVICE_ACCOUNT (service-account JSON, GitHub Secret)
  *        + FIREBASE_DATABASE_URL env দিয়ে `node send-daily-alerts.js`
@@ -145,7 +146,7 @@ function computeAlertsForBusiness(db, opts) {
   const counts = { due: 0, dueTotal: 0, nocoll: 0, delivery: 0, stock: 0, supplier: 0, supplierTotal: 0, damage: 0 };
 
   (db.parties || []).forEach((p) => {
-    if (!isMyParty(db, p, isSR ? sr : null)) return;
+    // SR-ও সব পার্টির বাকি পায় (isMyParty গার্ড নেই) — ডেলিভারি শুধু নিজেরটা।
     const due = calcPartyDue(db, p);
     if (!(due > 0)) return; // বাকি না থাকলে কোনো অ্যালার্ট না
     if (due > DUE_LIMIT) { counts.due++; counts.dueTotal += due; }
