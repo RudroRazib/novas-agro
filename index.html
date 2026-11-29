@@ -820,6 +820,42 @@ body.modal-open {
   window.currentGeneratedDataUrl = ''; window.currentGeneratedBlob = null;
   const loginScreen = document.getElementById('loginScreen'), appContent = document.getElementById('appContent');
   function srEmailForPhone(phone) { return String(phone || '').replace(/\D/g, '') + '@sr.novasagro'; }
+  // ===== FCM পুশ টোকেন রেজিস্ট্রেশন (AppMint Push / FreeWebToApk) =====
+  // APK-র ভেতরে Capacitor ব্রিজ থাকলে এই ফোনের FCM টোকেন fcmTokens-এ জমা হয়,
+  // যাতে GitHub Actions থেকে প্রতিদিন সকাল ৯টার অ্যালার্ট পুশ পাঠানো যায়।
+  // ব্রাউজারে খুললে (Capacitor নেই) নীরবে কিছুই করে না; লগইন কখনো আটকায় না।
+  function registerPushToken() {
+    try {
+      var Push = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.PushNotifications;
+      if (!Push) return;
+      if (!currentSR) return;
+      var bid = currentSR.businessId || 'root';
+      var uid = (auth && auth.currentUser) ? auth.currentUser.uid : null;
+      if (!uid) return;
+      var saved = false;
+      var saveToken = function(token) {
+        if (!token || saved) return; saved = true;
+        try {
+          database.ref('fcmTokens/' + bid + '/' + uid).set({
+            token: token,
+            role: 'sr',
+            name: currentSR.name || '',
+            app: 'sr',
+            srId: currentSR.id || '',
+            phone: currentSR.phone || '',
+            updatedAt: new Date().toISOString()
+          });
+        } catch (e) {}
+      };
+      try { Push.addListener('registration', function(reg) { if (reg && reg.value) saveToken(reg.value); }); } catch (e) {}
+      try { Push.addListener('registrationError', function(err) { try { console.warn('push registration error:', err); } catch (e2) {} }); } catch (e) {}
+      try {
+        Push.requestPermissions().then(function(perm) {
+          if (perm && perm.receive === 'granted') { try { Push.register(); } catch (e) {} }
+        }).catch(function() {});
+      } catch (e) {}
+    } catch (e) {}
+  }
   auth.onAuthStateChanged(async function(user) {
     if (!user) { try { localStorage.removeItem('novasAgroSR'); } catch (e) {} return; }
     try {
@@ -870,7 +906,7 @@ body.modal-open {
   async function showApp() {
     try { const verifyPath = (currentSR.businessId && currentSR.businessId !== 'root') ? 'businesses/' + currentSR.businessId + '/srs/' + currentSR.id : 'srs/' + currentSR.id; const snap = await (function() { if (typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.resolve(null); return Promise.race([database.ref(verifyPath).once('value'), new Promise(function(_res) { setTimeout(function() { _res(null); }, 3000); })]); })(); if (snap && !snap.exists()) { alert('আপনার একাউন্ট এডমিন দ্বারা ডিলিট করা হয়েছে। আবার লগইন করুন।'); localStorage.removeItem('novasAgroSR'); window.location.reload(); return; } } catch(e) {}
     try { localStorage.setItem('novasLastBusiness_sr', currentSR.businessId || ''); localStorage.setItem('novasLastCache_sr', 'cache:sr:' + (currentSR.businessId || 'root')); } catch (e) {}
-    loginScreen.style.display = 'none'; appContent.style.display = 'flex'; listenToData(); try { renderAll(); } catch (e) {}
+    loginScreen.style.display = 'none'; appContent.style.display = 'flex'; listenToData(); try { renderAll(); } catch (e) {} try { registerPushToken(); } catch (e) {}
   }
   window.logoutUser = function() { if(confirm('লগআউট করবেন?')) { if (window.__srPresenceRef) { window.__srPresenceRef.off(); window.__srPresenceRef = null; } try { auth.signOut(); } catch(e){} localStorage.removeItem('novasAgroSR'); location.reload(); } };
   function listenToData() {
