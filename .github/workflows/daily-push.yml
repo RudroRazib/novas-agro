@@ -1,0 +1,29 @@
+name: Daily Push Alerts
+
+# প্রতিদিন সকাল ৯টা (ঢাকা = 03:00 UTC) — Novas Agro অ্যালার্ট পুশ পাঠায়।
+# ঢাকায় DST নেই, তাই সময় সারা বছর একই থাকে।
+# ফ্রি: পাবলিক রিপোতে GitHub Actions ফ্রি; FCM ফ্রি; Firebase Spark (ফ্রি) প্ল্যানেই চলে।
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch: # হাতে পরীক্ষা করার জন্য: Actions ট্যাব → এই workflow → Run workflow
+
+jobs:
+  send-alerts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: কোড নেওয়া
+        uses: actions/checkout@v4
+      - name: Node 20 বসানো
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: ডিপেন্ডেন্সি বসানো
+        run: npm ci --no-audit --no-fund
+        working-directory: push-server
+      - name: প্রতিদিনের অ্যালার্ট পাঠানো
+        run: node send-daily-alerts.js
+        working-directory: push-server
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_DATABASE_URL: https://novas-agro-default-rtdb.asia-southeast1.firebasedatabase.app
