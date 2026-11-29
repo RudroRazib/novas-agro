@@ -1973,7 +1973,7 @@ function makePartySelectSearchable(selectEl) {
     return (t.srId === sr.id || t.srPhone === sr.phone || t.createdBy === sr.phone);
   }
 
-  // SR অ্যাপে শুধু নিজের পার্টির নোটিফিকেশন; অ্যাডমিন অ্যাপে সব পার্টির।
+  // SR-ও সব পার্টির বাকি পায় — isMyParty বাকির অ্যালার্টে আর ব্যবহৃত হয় না।
   function isMyParty(party) {
     if (!isSR()) return true;
     var sr = mySR(); if (!sr) return false;
@@ -2036,7 +2036,7 @@ function makePartySelectSearchable(selectEl) {
 
     // পার্টির বাকি + কালেকশন
     (window.db.parties || []).forEach(function(p) {
-      if (!isMyParty(p)) return;
+      // SR-ও সব পার্টির বাকি পায় — isMyParty গার্ড তুলে দেওয়া হয়েছে।
       var due = calcDue(p);
       if (!(due > 0)) return; // বাকি না থাকলে কোনো নোটিফিকেশন না
       if (due > DUE_LIMIT) dueS.items.push({ key: 'due:' + p.id, title: p.name, sub: 'বাকি: <b style="color:#DC2626;">' + fmtMoney(due) + '</b>', phone: p.phone || '', action: 'party:' + p.id, ord: due });
