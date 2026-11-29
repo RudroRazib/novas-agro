@@ -1,0 +1,13 @@
+{
+  "name": "novas-agro-daily-push",
+  "version": "1.0.0",
+  "description": "Novas Agro — প্রতিদিন সকাল ৯টার পুশ অ্যালার্ট (FCM, GitHub Actions)",
+  "private": true,
+  "main": "send-daily-alerts.js",
+  "scripts": {
+    "start": "node send-daily-alerts.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}
