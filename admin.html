@@ -1723,7 +1723,7 @@ html.no-scroll, body.no-scroll {
             <h3 style="color:var(--primary)">🎁 সেম্পল দিন</h3>
             <button class="close-btn" onclick="closeSampleModal()"><i class="fa-solid fa-xmark"></i></button>
           </div>
-          <div class="form-group"><label>পার্টি *</label><select id="sampleParty"><option value="">সিলেক্ট করুন</option></select></div>
+          <div class="form-group"><label>পার্টি *</label><select id="sampleParty" style="display:none;"><option value="">সিলেক্ট করুন</option></select><div id="sampleParty_display" onclick="openCustomerSearchModal('sampleParty_display', 'sampleParty')" style="padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; cursor: pointer; color: #64748B; display: flex; justify-content: space-between; align-items: center;"><span>পার্টি সার্চ করুন...</span><i class="fa-solid fa-magnifying-glass"></i></div></div>
           <div class="form-group"><label>এসআর (কে দিচ্ছেন)</label><select id="sampleSR"><option value="">সিলেক্ট করুন</option></select></div>
           <div class="form-group"><label>তারিখ</label><input type="date" id="sampleDate"></div>
           <div style="background:#F8FAFC; padding:12px; border-radius:12px; margin-bottom:15px;">
@@ -1863,7 +1863,7 @@ html.no-scroll, body.no-scroll {
       if (window.openForm) { switchView('parties'); openForm('party'); }
       return;
     }
-    document.getElementById('sampleParty').innerHTML = '<option value="">সিলেক্ট করুন</option>' + parties.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+    document.getElementById('sampleParty').innerHTML = '<option value="">সিলেক্ট করুন</option>' + parties.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join(''); var _spd = document.getElementById('sampleParty_display'); if (_spd) { _spd.innerHTML = '<span>পার্টি সার্চ করুন...</span><i class="fa-solid fa-magnifying-glass"></i>'; _spd.style.color = '#64748B'; _spd.style.fontWeight = 'normal'; }
     document.getElementById('sampleSR').innerHTML = '<option value="">সিলেক্ট করুন</option>' + srs.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
     document.getElementById('sampleDate').value = new Date().toISOString().slice(0,10);
     document.getElementById('sampleNote').value = '';

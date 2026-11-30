@@ -1024,9 +1024,61 @@ function selectNSCustomer(id, name) {
   document.getElementById('nsCustomerSearch').value = name;
   hideNSCustomerList();
 }
+  /* ========== Searchable Party Select (Sample) ========== */
+function renderSamplePartyList(search = '') {
+  const list = document.getElementById('samplePartyList');
+  if (!list) return;
+  let parties = [...(window.db.parties || [])];
+  if (search && search.trim()) {
+    const lower = search.trim().toLowerCase();
+    parties = parties.filter(p =>
+      (p.name || '').toLowerCase().includes(lower) ||
+      (p.phone || '').toLowerCase().includes(lower)
+    );
+  }
+  if (parties.length === 0) {
+    list.innerHTML = '<div style="padding: 15px; text-align: center; color: #999; font-size: 13px;">কোনো পার্টি পাওয়া যায়নি</div>';
+    return;
+  }
+  list.innerHTML = parties.map(p => {
+    const nameAttr = esc(p.name).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    return `<div data-party-id="${p.id}" data-party-name="${nameAttr}" onclick="selectSampleParty(this.dataset.partyId, this.dataset.partyName)" style="padding: 12px 15px; border-bottom: 1px solid #f1f5f9; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${esc(p.name)}</div>
+        ${p.phone ? `<div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">📞 ${esc(p.phone)}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+function showSamplePartyList() {
+  const list = document.getElementById('samplePartyList');
+  if (!list) return;
+  renderSamplePartyList(document.getElementById('samplePartySearch').value);
+  list.style.display = 'block';
+}
+function hideSamplePartyList() {
+  const list = document.getElementById('samplePartyList');
+  if (list) list.style.display = 'none';
+}
+function filterSampleParties(search) {
+  const hidden = document.getElementById('sampleParty');
+  if (hidden && hidden.value) {
+    const cur = window.db.parties.find(p => p.id === hidden.value);
+    if (!cur || cur.name !== search) hidden.value = '';
+  }
+  renderSamplePartyList(search);
+  document.getElementById('samplePartyList').style.display = 'block';
+}
+function selectSampleParty(id, name) {
+  document.getElementById('sampleParty').value = id;
+  document.getElementById('samplePartySearch').value = name;
+  hideSamplePartyList();
+}
 document.addEventListener('click', function(e) {
   const box = document.getElementById('nsCustomerSearch')?.closest('.ns-customer-box');
   if (box && !box.contains(e.target)) hideNSCustomerList();
+  const sbox = document.getElementById('samplePartySearch')?.closest('.form-group');
+  if (sbox && !sbox.contains(e.target)) hideSamplePartyList();
 });
   window.openNewSale = function() {
     closeActionMenu();
@@ -1422,7 +1474,7 @@ hideNSCustomerList(); window.currentSaleItems = txn.items ? JSON.parse(JSON.stri
             <h3 style="color:var(--primary)">🎁 সেম্পল দিন</h3>
             <button class="close-btn" onclick="closeSampleModal()"><i class="fa-solid fa-xmark"></i></button>
           </div>
-          <div class="form-group"><label>পার্টি *</label><select id="sampleParty"><option value="">সিলেক্ট করুন</option></select></div>
+          <div class="form-group"><label>পার্টি *</label><div style="position:relative;"><input type="text" id="samplePartySearch" placeholder="পার্টি সার্চ করুন (নাম বা ফোন)" oninput="filterSampleParties(this.value)" onfocus="showSamplePartyList()"><input type="hidden" id="sampleParty" value=""><div id="samplePartyList" style="display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid #e2e8f0; border-radius: 12px; max-height: 260px; overflow-y: auto; z-index: 100; box-shadow: 0 4px 15px rgba(0,0,0,.1); margin-top: 5px; -webkit-overflow-scrolling: touch;"></div></div></div>
           <div class="form-group"><label>তারিখ</label><input type="date" id="sampleDate"></div>
           <div style="background:#F8FAFC; padding:12px; border-radius:12px; margin-bottom:15px;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1559,7 +1611,7 @@ hideNSCustomerList(); window.currentSaleItems = txn.items ? JSON.parse(JSON.stri
       if (window.openForm) { switchView('parties'); openForm('party'); }
       return;
     }
-    document.getElementById('sampleParty').innerHTML = '<option value="">সিলেক্ট করুন</option>' + parties.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+    document.getElementById('sampleParty').value = ''; document.getElementById('samplePartySearch').value = ''; hideSamplePartyList();
     document.getElementById('sampleDate').value = new Date().toISOString().slice(0,10);
     document.getElementById('sampleNote').value = '';
     window.sampleItems = [];
