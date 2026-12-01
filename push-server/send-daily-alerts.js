@@ -72,6 +72,7 @@ function calcSupplierDue(db, supplierId) {
     if (t.type === 'purchase') due += num(t.total) - num(t.paid);
     else if (t.type === 'due_pay' || t.type === 'cash_out') due -= num(t.amount);
     else if (t.type === 'purchase_return') due -= num(t.total) - num(t.paid);
+    else if (t.type === 'shortage' && t.status === 'adjusted') due -= num(t.total);
   });
   return due;
 }
@@ -143,7 +144,7 @@ function computeAlertsForBusiness(db, opts) {
   const now = (opts && opts.now) || new Date();
   const isSR = !!(opts && opts.isSR);
   const sr = (opts && opts.sr) || null;
-  const counts = { due: 0, dueTotal: 0, nocoll: 0, delivery: 0, stock: 0, supplier: 0, supplierTotal: 0, damage: 0 };
+  const counts = { due: 0, dueTotal: 0, nocoll: 0, delivery: 0, stock: 0, supplier: 0, supplierTotal: 0, damage: 0, shortage: 0 };
 
   (db.parties || []).forEach((p) => {
     // SR-ও সব পার্টির বাকি পায় (isMyParty গার্ড নেই) — ডেলিভারি শুধু নিজেরটা।
@@ -184,9 +185,13 @@ function computeAlertsForBusiness(db, opts) {
       if (t.type !== 'damage' || t.settled) return;
       counts.damage++;
     });
+    (db.transactions || []).forEach((t) => {
+      if (t.type !== 'shortage' || t.isVoided || t.status !== 'pending') return;
+      counts.shortage++;
+    });
   }
 
-  counts.total = counts.due + counts.nocoll + counts.delivery + counts.stock + counts.supplier + counts.damage;
+  counts.total = counts.due + counts.nocoll + counts.delivery + counts.stock + counts.supplier + counts.damage + counts.shortage;
   return counts;
 }
 
@@ -200,6 +205,7 @@ function buildMessage(counts) {
   if (counts.stock > 0) parts.push('স্টক কম/শেষ ' + counts.stock + 'টি পণ্য');
   if (counts.supplier > 0) parts.push('সাপ্লায়ার দেনা ' + fmtMoney(counts.supplierTotal) + ' (' + counts.supplier + ' জন)');
   if (counts.damage > 0) parts.push('ড্যামেজ বাকি ' + counts.damage + 'টি');
+  if (counts.shortage > 0) parts.push('কম পাওয়া বাকি ' + counts.shortage + 'টি');
   if (parts.length === 0) return null;
   return {
     title: 'Novas Agro — আজকের সতর্কতা',
