@@ -58,7 +58,7 @@ function calcPartyDue(db, party) {
   (db.transactions || []).forEach((t) => {
     if (t.partyId !== party.id || t.isVoided) return;
     if (t.type === 'sales') due += (t.due !== undefined && t.due !== null) ? num(t.due) : (num(t.total) - num(t.paid));
-    else if (t.type === 'due_collect' || t.type === 'cash_in') due -= num(t.amount);
+    else if (t.type === 'due_collect' || t.type === 'cash_in' || t.type === 'goods_settlement') due -= num(t.amount);
     else if (t.type === 'sales_return') due -= (num(t.total) - num(t.paid));
   });
   return due;
@@ -86,7 +86,7 @@ function lastPayInfo(db, partyId) {
     if (t.type === 'sales') {
       if (!lastSale || d > lastSale) lastSale = d;
       if (num(t.paid) > 0 && (!lastPay || d > lastPay)) lastPay = d;
-    } else if (t.type === 'cash_in' || t.type === 'due_collect') {
+    } else if (t.type === 'cash_in' || t.type === 'due_collect' || t.type === 'goods_settlement') {
       if (num(t.amount || t.paid) > 0 && (!lastPay || d > lastPay)) lastPay = d;
     }
   });
