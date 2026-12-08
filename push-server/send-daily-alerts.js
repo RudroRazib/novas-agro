@@ -182,7 +182,7 @@ function computeAlertsForBusiness(db, opts) {
       if (due > SUPPLIER_DUE_LIMIT) { counts.supplier++; counts.supplierTotal += due; }
     });
     (db.transactions || []).forEach((t) => {
-      if (t.type !== 'damage' || t.settled) return;
+      if (t.type !== 'damage' || t.isVoided || t.settled) return;
       counts.damage++;
     });
     (db.transactions || []).forEach((t) => {
