@@ -757,7 +757,7 @@ body.modal-open {
   <div class="modal" id="actionMenuModal"><div class="modal-box" style="max-height: 85vh;"><div class="modal-head"><h3 style="color:var(--primary)">কুইক মেনু</h3><button class="close-btn" onclick="closeActionMenu()"><i class="fa-solid fa-xmark"></i></button></div><div class="action-menu-grid"><div class="action-menu-category">বিক্রয়</div><div class="action-item" onclick="openNewSale()"><div class="a-icon"><i class="fa-solid fa-cash-register"></i></div><div class="a-text">বিক্রয়</div></div><div class="action-item" onclick="openQuickForm('sales_return')"><div class="a-icon"><i class="fa-solid fa-rotate-left"></i></div><div class="a-text">বিক্রি রিটার্ন</div></div><div class="action-item" onclick="openQuickForm('due_collect')"><div class="a-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div><div class="a-text">বাকি আদায়</div></div><div class="action-item" onclick="openQuickForm('goods_settlement')"><div class="a-icon"><i class="fa-solid fa-box-open"></i></div><div class="a-text">পণ্য দিয়ে শোধ</div></div><div class="action-menu-category">অন্যান্য</div><div class="action-item" onclick="openForm('party')"><div class="a-icon"><i class="fa-solid fa-user-plus"></i></div><div class="a-text">নতুন পার্টি</div></div></div></div></div>
   <div class="modal" id="quickFormModal"><div class="modal-box"><div class="modal-head"><h3 id="quickFormTitle">ফর্ম</h3><button class="close-btn" onclick="closeQuickForm()"><i class="fa-solid fa-xmark"></i></button></div><form id="quickForm" autocomplete="off"><div id="quickFormFields"></div><div class="form-actions"><button type="button" class="btn-cancel" onclick="closeQuickForm()">বাতিল</button><button type="submit" class="btn-submit">সেভ করুন</button></div></form></div></div>
   <div class="modal" id="newSaleModal">
-    <div class="ns-header"><div class="ns-header-left"><span class="ns-back" onclick="closeNewSale()"><i class="fa-solid fa-arrow-left"></i></span> নতুন বিক্রয়</div><div class="ns-toggle"><button id="btnCashToggle" class="active" onclick="setSaleType('cash')">Cash</button><button id="btnCreditToggle" onclick="setSaleType('credit')">Credit</button></div></div>
+    <div class="ns-header"><div class="ns-header-left"><span class="ns-back" onclick="closeNewSale()"><i class="fa-solid fa-arrow-left"></i></span> নতুন বিক্রয়</div><div class="ns-toggle"><button id="btnCashToggle" onclick="setSaleType('cash')">Cash</button><button id="btnCreditToggle" class="active" onclick="setSaleType('credit')">Credit</button></div></div>
     <div class="ns-content">
       <div class="ns-invoice-row"><div><span>ইনভয়েস নম্বর : <strong id="nsInvoiceNo" style="color:var(--primary);">--</strong></span><br><span style="font-size:12px; color:var(--text-muted);">ইনভয়েস তারিখ : <span id="nsInvoiceDate">--</span></span></div><button class="btn-inv-list" onclick="openInvoiceList()"><i class="fa-solid fa-list"></i> ইনভয়েস লিস্ট</button></div>
       <div class="ns-form-row"><div class="ns-label">তারিখ</div><div class="ns-input-group"><input type="date" id="nsDate" onchange="document.getElementById('nsInvoiceDate').innerText = this.value ? new Date(this.value + 'T12:00:00').toLocaleDateString('en-GB') : ''"></div></div>
@@ -817,7 +817,7 @@ body.modal-open {
   function srDbRef(path) { if (currentSR && currentSR.businessId && currentSR.businessId !== 'root') { return database.ref('businesses/' + currentSR.businessId + '/' + path); } return database.ref(path); }
   window.srDbRef = srDbRef;
   window.currentSaleItems = []; window.currentSalesReturnItems = []; window.editingSalesReturnItemIndex = null;
-  window.currentSaleType = 'cash'; window.editingSaleId = null; window.editingItemIndex = null;
+  window.currentSaleType = 'credit'; window.editingSaleId = null; window.editingItemIndex = null;
   window.currentGeneratedDataUrl = ''; window.currentGeneratedBlob = null;
   const loginScreen = document.getElementById('loginScreen'), appContent = document.getElementById('appContent');
   function srEmailForPhone(phone) { return String(phone || '').replace(/\D/g, '') + '@sr.novasagro'; }
@@ -1084,7 +1084,7 @@ document.addEventListener('click', function(e) {
 });
   window.openNewSale = function() {
     closeActionMenu();
-    window.currentSaleItems = []; window.currentSaleType = 'cash'; window.editingSaleId = null; window.editingItemIndex = null;
+    window.currentSaleItems = []; window.currentSaleType = 'credit'; window.editingSaleId = null; window.editingItemIndex = null;
     document.getElementById('editInvoicePrintRow').style.display = 'none';
     document.getElementById('nsSaveBtn').innerText = 'সেভ করুন';
     document.querySelector('#newSaleModal .ns-header-left').innerHTML = `<span class="ns-back" onclick="closeNewSale()"><i class="fa-solid fa-arrow-left"></i></span> নতুন বিক্রয়`;
@@ -1097,7 +1097,7 @@ document.getElementById('nsCustomerSearch').value = '';
 hideNSCustomerList();
     document.getElementById('nsDiscPercent').value = ''; document.getElementById('nsDiscFlat').value = ''; document.getElementById('nsDelivery').value = 0; document.getElementById('nsPaid').value = 0;
     if(document.getElementById('nsDeliveryRequired')) document.getElementById('nsDeliveryRequired').checked = false;
-    setSaleType('cash'); renderSaleItems(); document.getElementById('newSaleModal').classList.add('open');
+    setSaleType('credit'); renderSaleItems(); document.getElementById('newSaleModal').classList.add('open');
   };
   window.closeNewSale = function() { document.getElementById('newSaleModal').classList.remove('open'); window.editingSaleId = null; window.editingItemIndex = null; document.getElementById('nsSaveBtn').innerText = 'সেভ করুন'; document.querySelector('#newSaleModal .ns-header-left').innerHTML = `<span class="ns-back" onclick="closeNewSale()"><i class="fa-solid fa-arrow-left"></i></span> নতুন বিক্রয়`; };
   window.setSaleType = function(type) { window.currentSaleType = type; if(type === 'cash') { document.getElementById('btnCashToggle').classList.add('active'); document.getElementById('btnCreditToggle').classList.remove('active'); document.getElementById('nsPaid').value = Number(document.getElementById('nsGrandTotal').value); } else { document.getElementById('btnCashToggle').classList.remove('active'); document.getElementById('btnCreditToggle').classList.add('active'); document.getElementById('nsPaid').value = 0; } calcSaleTotals(); };
