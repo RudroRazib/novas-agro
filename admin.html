@@ -538,6 +538,7 @@ html.no-scroll, body.no-scroll {
   <header class="app-header">
     <div class="header-left"><i class="fa-solid fa-bars menu-btn" id="menuBtn"></i><div class="app-title">Novas Agro</div></div>
     <div class="header-right">
+      <i class="fa-solid fa-file-lines" onclick="openNotes()"></i>
       <i class="fa-solid fa-filter" onclick="handleHeaderFilter()"></i>
       <div style="position: relative;"><i class="fa-regular fa-bell" onclick="toggleNotifications()"></i><div class="badge" id="notiBadge" style="display:none;">0</div></div>
     </div>
@@ -593,6 +594,7 @@ html.no-scroll, body.no-scroll {
     </section>
 
     <div class="glass-content" id="otherViewsContainer" style="display:none;">
+      <section id="notes" class="view"><div class="section-title">নোট <span style="display:flex; gap:8px;"><button class="btn-add" onclick="openNoteForm()">+ নতুন নোট</button><button class="btn-add" onclick="switchView('dashboard')" style="background:#F1F5F9; color:#475569; box-shadow:none;">← ফিরে যান</button></span></div><div id="notesList"></div></section>
       <section id="totalSales" class="view"><div class="section-title">মোট সেলস <button class="btn-add" onclick="switchView('dashboard')" style="background:#F1F5F9; color:#475569; box-shadow:none;">← ফিরে যান</button></div><input type="text" id="totalSalesSearchInput" placeholder="🔍 সার্চ..." oninput="renderTotalSales(this.value)"><div id="totalSalesList" style="display:flex; flex-direction:column; gap:10px;"></div></section>
       <section id="todaySales" class="view"><div class="section-title">আজকের সেলস <button class="btn-add" onclick="switchView('dashboard')" style="background:#F1F5F9; color:#475569; box-shadow:none;">← ফিরে যান</button></div><input type="text" id="todaySalesSearchInput" placeholder="🔍 সার্চ..." oninput="renderTodaySales(this.value)"><div id="todaySalesList" style="display:flex; flex-direction:column; gap:10px;"></div></section>
       <section id="activityLog" class="view"><div class="section-title">অ্যাক্টিভিটি লগ <button class="btn-add" onclick="switchView('dashboard')" style="background:#F1F5F9; color:#475569; box-shadow:none;">← ফিরে যান</button></div><input type="text" id="activityLogSearchInput" placeholder="🔍 সার্চ..." oninput="renderActivityLog(this.value)"><div id="activityLogList"></div></section>
@@ -716,6 +718,7 @@ html.no-scroll, body.no-scroll {
   </aside>
 
   <div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">তথ্য দিন</h3><button class="close-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></div><form id="dataForm" autocomplete="off"><div id="formFields"></div><div class="form-actions"><button type="button" class="btn-cancel" onclick="closeModal()">বাতিল</button><button type="submit" class="btn-submit" id="submitBtn">সংরক্ষণ</button></div></form></div></div>
+  <div class="modal" id="notesModal"><div class="modal-box"><div class="modal-head"><h3 id="notesModalTitle">নতুন নোট</h3><button class="close-btn" onclick="closeNotesModal()"><i class="fa-solid fa-xmark"></i></button></div><div class="form-group"><label>শিরোনাম (ঐচ্ছিক)</label><input type="text" id="noteTitle" placeholder="যেমন: বাকি হিসাব"></div><div class="form-group"><label>নোট</label><textarea id="noteText" rows="6" placeholder="এখানে লিখুন..." style="width:100%; resize:vertical;"></textarea></div><div class="form-actions"><button type="button" class="btn-cancel" onclick="closeNotesModal()">বাতিল</button><button type="button" class="btn-submit" onclick="saveNote()">সেভ করুন</button></div></div></div>
   <div class="modal" id="productFilterModal"><div class="modal-box"><div class="modal-head"><h3>পণ্য ফিল্টার</h3><button class="close-btn" onclick="closeProductFilterModal()"><i class="fa-solid fa-xmark"></i></button></div><div class="form-group"><label>সাপ্লায়ার</label><select id="prodFilterSupplier"><option value="">সব সাপ্লায়ার</option></select></div><div class="form-group"><label>ক্যাটাগরি</label><select id="prodFilterCategory"><option value="">সব ক্যাটাগরি</option></select></div><div class="form-group"><label>স্টক অবস্থা</label><select id="prodFilterStock"><option value="">সব স্টক</option><option value="in_stock">স্টকে আছে</option><option value="low_stock">কম স্টক</option><option value="out_of_stock">স্টক শেষ</option></select></div><div class="form-actions"><button type="button" class="btn-cancel" onclick="resetProductFilters()">রিসেট</button><button type="button" class="btn-submit" onclick="applyProductFilters()">ফিল্টার করুন</button></div></div></div>
   <div class="modal" id="partyFilterModal"><div class="modal-box"><div class="modal-head"><h3>পার্টি ফিল্টার</h3><button class="close-btn" onclick="closePartyFilterModal()"><i class="fa-solid fa-xmark"></i></button></div><div class="form-group"><label>সাজান</label><select id="partyFilterSort"><option value="az">নাম: A → Z</option><option value="za">নাম: Z → A</option><option value="due_desc">বেশি বাকি আগে</option><option value="due_asc">কম বাকি আগে</option></select></div><div class="form-group"><label>বাকি</label><select id="partyFilterDue"><option value="all">সব পার্টি</option><option value="has">শুধু বাকি আছে</option><option value="none">বাকি নেই</option></select></div><div class="form-actions"><button type="button" class="btn-cancel" onclick="resetPartyFilters()">রিসেট</button><button type="button" class="btn-submit" onclick="applyPartyFilters()">ফিল্টার করুন</button></div></div></div>
   <div class="modal" id="invoiceFilterModal"><div class="modal-box"><div class="modal-head"><h3>ইনভয়েস ফিল্টার</h3><button class="close-btn" onclick="closeInvoiceFilterModal()"><i class="fa-solid fa-xmark"></i></button></div><div class="form-group"><label>তারিখ</label><select id="invoiceFilterRange" onchange="toggleInvoiceDateWrap()"><option value="all">সব সময়</option><option value="today">আজ</option><option value="yesterday">গতকাল</option><option value="7d">গত ৭ দিন</option><option value="30d">গত ৩০ দিন</option><option value="month">এই মাস</option><option value="custom">নির্দিষ্ট তারিখ</option></select></div><div class="form-group" id="invoiceFilterDateWrap" style="display:none;"><label>তারিখ বাছুন</label><input type="date" id="invoiceFilterDate" style="width:100%; padding:12px 14px; border-radius:12px; border:1px solid #e2e8f0; font-size:15px; background:#F8FAFC;"></div><div class="form-group"><label>সাজান</label><select id="invoiceFilterSort"><option value="new">নতুন আগে</option><option value="old">পুরনো আগে</option></select></div><div class="form-group"><label>অবস্থা</label><select id="invoiceFilterStatus"><option value="all">সব ইনভয়েস</option><option value="active">শুধু সচল</option><option value="voided">শুধু বাতিলকৃত</option></select></div><div class="form-actions"><button type="button" class="btn-cancel" onclick="resetInvoiceFilters()">রিসেট</button><button type="button" class="btn-submit" onclick="applyInvoiceFilters()">ফিল্টার করুন</button></div></div></div>
@@ -823,7 +826,7 @@ html.no-scroll, body.no-scroll {
     return __srCreatorApp.auth();
   }
   const categoryData = { "ইনজেকশন আইটেম": ["ভ্যাকসিন","এন্টিবায়োটিক","ভিটামিন"], "ফুড প্রিমিক্স": ["প্রিবায়োটিক","প্রোটিন","মিনারেল"], "ওষুধ": ["ট্যাবলেট","সিরাপ","পাউডার"], "যন্ত্রপাতি": ["সিরিঞ্জ","নিডল","গ্লাভস"] };
-  window.db = { products: [], batches: [], srs: [], parties: [], suppliers: [], transactions: [], partyRequests: [], pendingSales: [], approvedSales: [], deliveries: [], activityLogs: [], srTargets: [], orders: [], companyDetails: {}, dashboardOverrides: {} };
+  window.db = { products: [], batches: [], srs: [], parties: [], suppliers: [], transactions: [], partyRequests: [], pendingSales: [], approvedSales: [], deliveries: [], activityLogs: [], srTargets: [], orders: [], notes: [], companyDetails: {}, dashboardOverrides: {} };
   window.currentProfilePartyId = null; window.backupTaken = false; window.currentBusinessId = null;
   window.currentUserRole = 'partner'; window.currentUserName = ''; window.currentPreviewTxnId = null; let currentUserEmail = '';
   window.currentSaleItems = []; window.currentSalesReturnItems = []; window.editingSalesReturnItemIndex = null;
@@ -931,7 +934,7 @@ html.no-scroll, body.no-scroll {
   document.getElementById('ownerProfileForm').addEventListener('submit', (e) => { e.preventDefault(); const data = { name: document.getElementById('ownerName').value, phone: document.getElementById('ownerPhone').value, address: document.getElementById('ownerAddress').value, imageUrl: document.getElementById('ownerImageUrl').value }; database.ref('users/' + auth.currentUser.uid).update(data).then(() => { alert('প্রোফাইল আপডেট!'); closeOwnerProfileModal(); logActivity('প্রোফাইল আপডেট', `প্রোফাইল আপডেট`); }); });
   function listenToData() {
     const handleSnap = (refName) => (snap) => { let v = snap.val() || {}; window.db[refName] = Object.keys(v).map(k => ({ ...v[k], key: k })); renderAll(); };
-    ['products','batches','srs','parties','suppliers','transactions','partyRequests','pendingSales','approvedSales','deliveries','activityLogs','srTargets','orders'].forEach(ref => { dbRef(ref).off(); });
+    ['products','batches','srs','parties','suppliers','transactions','partyRequests','pendingSales','approvedSales','deliveries','activityLogs','srTargets','orders','notes'].forEach(ref => { dbRef(ref).off(); });
     dbRef('companyDetails').off(); dbRef('dashboardOverrides').off();
     dbRef('products').on('value', handleSnap('products'));
     dbRef('batches').on('value', handleSnap('batches'));
@@ -945,7 +948,7 @@ html.no-scroll, body.no-scroll {
     dbRef('deliveries').on('value', handleSnap('deliveries'));
     dbRef('activityLogs').on('value', handleSnap('activityLogs'));
     dbRef('srTargets').on('value', handleSnap('srTargets'));
-    dbRef('orders').on('value', handleSnap('orders'));
+    dbRef('orders').on('value', handleSnap('orders'));     dbRef('notes').on('value', handleSnap('notes'));
     dbRef('companyDetails').on('value', snap => { window.db.companyDetails = snap.val() || {}; });
     dbRef('dashboardOverrides').on('value', snap => { window.db.dashboardOverrides = snap.val() || {}; renderAll(); });
     loadPartnersList();
@@ -1189,7 +1192,7 @@ html.no-scroll, body.no-scroll {
     document.getElementById('srTable').innerHTML = `<div class="table-wrap"><table><thead><tr><th>নাম</th><th>ফোন</th><th>অ্যাকশন</th></tr></thead><tbody>${window.db.srs.map(s => `<tr><td style="font-weight:600; display:flex; align-items:center; gap:8px;">${s.imageUrl ? `<img src="${s.imageUrl}" style="width:30px; height:30px; border-radius:50%; object-fit:cover;">` : '<div style="width:30px; height:30px; border-radius:50%; background:#e2e8f0; display:flex; justify-content:center; align-items:center;"><i class="fa-solid fa-user" style="color:#94a3b8;"></i></div>'}${esc(s.name)}</td><td>${esc(s.phone)}</td><td><button class="btn-edit-icon" onclick="openSRTargetPinModal('${s.id}')" style="width:28px; height:28px; font-size:12px; background:#FEF3C7; color:#B45309; display:inline-flex; margin-right:5px;" title="টার্গেট"><i class="fa-solid fa-bullseye"></i></button><button class="btn-edit-icon" onclick="openForm('sr', '${s.id}')" style="width:28px; height:28px; font-size:12px; display:inline-flex; margin-right:5px;"><i class="fa-solid fa-pen"></i></button><button class="btn-edit-icon" onclick="deleteSR('${s.id}')" style="width:28px; height:28px; font-size:12px; background:#fee2e2; color:#ef4444; display:inline-flex;"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('')}</tbody></table></div>`;
     let searchActVal = document.getElementById('activityLogSearchInput') ? document.getElementById('activityLogSearchInput').value : ''; renderActivityLog(searchActVal);
     let nC = window.db.partyRequests.length; if(nC > 0) { document.getElementById('notiBadge').style.display = 'flex'; document.getElementById('notiBadge').textContent = nC; } else { document.getElementById('notiBadge').style.display = 'none'; }
-    renderInvoiceView(); renderTransactionsList(); renderDuesView(); renderTotalSales(); renderTodaySales();
+    renderInvoiceView(); renderTransactionsList(); renderDuesView(); renderTotalSales(); renderTodaySales(); renderNotes();
   };
   window.renderActivityLog = function(searchTerm = '') { let sl = [...window.db.activityLogs].sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp)); if(searchTerm) { const lower = searchTerm.toLowerCase(); sl = sl.filter(log => { const u = (log.user || '').toLowerCase(); const un = (log.userName || '').toLowerCase(); const d = (log.details || '').toLowerCase(); const t = (log.type || '').toLowerCase(); return u.includes(lower) || un.includes(lower) || d.includes(lower) || t.includes(lower); }); } document.getElementById('activityLogList').innerHTML = sl.map(log => { let tH = log.type; if (log.details.includes('SR')) { tH += ` <span class="sr-badge" style="font-size:9px;">SR</span>`; } let userDisplay = log.userName || log.user ? `<div style="font-size:11px; color:var(--primary); font-weight:600; margin-top:2px;"><i class="fa-solid fa-user-circle"></i> ${esc(log.userName || log.user)}</div>` : ''; return `<div class="log-item"><div class="log-icon">${log.type.includes('বিক্রয়')?'<i class="fa-solid fa-cash-register"></i>':log.type.includes('ক্রয়')?'<i class="fa-solid fa-cart-shopping"></i>':log.type.includes('টার্গেট')?'<i class="fa-solid fa-bullseye"></i>':'<i class="fa-solid fa-file-lines"></i>'}</div><div class="log-content"><div class="log-title">${tH}</div>${userDisplay}<div class="log-desc" style="margin-top:4px;">${log.details}</div><div class="log-time">${new Date(log.timestamp).toLocaleString('en-GB')}</div></div></div>`; }).join('') || '<div style="text-align:center; padding:20px; color:#999;">কোনো লগ নেই</div>'; };
   window.calculateTotalDueAndPayable = function() { let tr = 0, tp = 0; window.db.parties.forEach(p => { let d = calculatePartyDue(p); if(d > 0) tr += d; }); window.db.suppliers.forEach(s => { let d = calculateSupplierDue(s.id); if(d > 0) tp += d; }); return { receivable: tr, payable: tp }; };
@@ -1210,7 +1213,7 @@ html.no-scroll, body.no-scroll {
     if(viewId === 'dashboard') { document.getElementById('otherViewsContainer').style.display = 'none'; }
     else {
         document.getElementById('otherViewsContainer').style.display = 'block';
-        if(viewId === 'invoices') renderInvoiceView(''); if(viewId === 'transactions') renderTransactionsList(''); if(viewId === 'dues') renderDuesView(); if(viewId === 'totalSales') renderTotalSales(''); if(viewId === 'todaySales') renderTodaySales(''); if(viewId === 'settings') loadPartnersList(); if(viewId === 'activityLog') { document.getElementById('activityLogSearchInput').value = ''; renderActivityLog(''); } if(viewId === 'products') { document.getElementById('productSearchInput').value = ''; renderProducts(''); } if(viewId === 'parties') { document.getElementById('partySearchInput').value = ''; renderParties(''); } if(viewId === 'expenses') { renderExpenses(); } if(viewId === 'damages') { renderDamageView(); } if(viewId === 'shortages') { renderShortageView(); } if(viewId === 'orders') { renderOrdersView(); } if(viewId === 'profitLoss') renderProfitLoss(); if(viewId === 'delivery') { filterDelivery('pending'); } if(viewId === 'srPerformance') renderSRPerformance();; if(viewId === 'forecast') renderForecast(); if(viewId === 'cashBook') renderCashBook(); if(viewId === 'srTargetsList') renderSRTargetsListView();
+        if(viewId === 'invoices') renderInvoiceView(''); if(viewId === 'transactions') renderTransactionsList(''); if(viewId === 'dues') renderDuesView(); if(viewId === 'totalSales') renderTotalSales(''); if(viewId === 'todaySales') renderTodaySales(''); if(viewId === 'settings') loadPartnersList(); if(viewId === 'activityLog') { document.getElementById('activityLogSearchInput').value = ''; renderActivityLog(''); } if(viewId === 'products') { document.getElementById('productSearchInput').value = ''; renderProducts(''); } if(viewId === 'parties') { document.getElementById('partySearchInput').value = ''; renderParties(''); } if(viewId === 'expenses') { renderExpenses(); } if(viewId === 'damages') { renderDamageView(); } if(viewId === 'shortages') { renderShortageView(); } if(viewId === 'orders') { renderOrdersView(); } if(viewId === 'profitLoss') renderProfitLoss(); if(viewId === 'delivery') { filterDelivery('pending'); } if(viewId === 'srPerformance') renderSRPerformance();; if(viewId === 'forecast') renderForecast(); if(viewId === 'cashBook') renderCashBook(); if(viewId === 'srTargetsList') renderSRTargetsListView(); if(viewId === 'notes') renderNotes();
     }
   };
   
@@ -2613,6 +2616,54 @@ window.openNewSale = function() {
   window.closeAlerts = function() { var m = document.getElementById('alertsModal'); if (m) m.classList.remove('open'); };
   window.openAlerts = function() { injectModal(); renderAlertsPanel(); document.getElementById('alertsModal').classList.add('open'); };
   window.toggleNotifications = function() { window.openAlerts(); };
+   // --- নোট (শুধু অ্যাডমিন; নিজের নোটই এডিট/ডিলিট করা যায়) ---
+   window.editingNoteId = null;
+   window.openNotes = function() { renderNotes(); switchView('notes'); };
+   window.renderNotes = function() {
+     const c = document.getElementById('notesList'); if (!c) return;
+     const notes = (window.db.notes || []).slice().sort((a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0));
+     if (notes.length === 0) { c.innerHTML = '<div style="text-align:center; padding:40px 20px; color:#999;"><i class="fa-solid fa-file-lines" style="font-size:40px; margin-bottom:10px; opacity:0.4;"></i><div>কোনো নোট নেই</div><div style="font-size:12px; margin-top:5px;">উপরের + নতুন নোট বাটনে চাপ দিয়ে লিখুন</div></div>'; return; }
+     c.innerHTML = notes.map(n => {
+       const mine = n.createdBy === currentUserEmail;
+       const when = n.updatedAt || n.createdAt;
+       const dateStr = when ? new Date(when).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+       return `<div class="panel" style="background:white; margin-bottom:12px; padding:15px;"><div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;"><div style="font-weight:700; font-size:15px; min-width:0;">${esc(n.title || 'নোট')}</div>${mine ? `<div style="display:flex; gap:6px; flex-shrink:0;"><button onclick="openNoteForm('${n.id}')" style="padding:6px 10px; border:none; border-radius:8px; background:#EFF6FF; color:#1D4ED8; font-size:12px; font-weight:700; cursor:pointer;"><i class="fa-solid fa-pen"></i> এডিট</button><button onclick="deleteNote('${n.id}')" style="padding:6px 10px; border:none; border-radius:8px; background:#FEE2E2; color:#DC2626; font-size:12px; font-weight:700; cursor:pointer;"><i class="fa-solid fa-trash"></i> ডিলিট</button></div>` : ''}</div><div style="font-size:13px; color:#334155; white-space:pre-wrap; margin-top:8px; word-break:break-word;">${esc(n.text || '')}</div><div style="font-size:11px; color:var(--text-muted); margin-top:10px; padding-top:8px; border-top:1px solid #f1f5f9;">${esc(n.creatorName || n.createdBy || '')} • ${dateStr}${mine ? '' : ' • শুধু দেখা যাবে'}</div></div>`;
+     }).join('');
+   };
+   window.openNoteForm = function(noteId) {
+     const n = noteId ? (window.db.notes || []).find(x => x.id === noteId) : null;
+     if (noteId && !n) return;
+     if (n && n.createdBy !== currentUserEmail) return alert('দুঃখিত! এটি আপনার নোট নয়, এডিট করা যাবে না।');
+     window.editingNoteId = noteId || null;
+     document.getElementById('notesModalTitle').innerText = n ? 'নোট এডিট' : 'নতুন নোট';
+     document.getElementById('noteTitle').value = n ? (n.title || '') : '';
+     document.getElementById('noteText').value = n ? (n.text || '') : '';
+     document.getElementById('notesModal').classList.add('open');
+   };
+   window.closeNotesModal = function() { document.getElementById('notesModal').classList.remove('open'); window.editingNoteId = null; };
+   window.saveNote = function() {
+     const title = document.getElementById('noteTitle').value.trim();
+     const text = document.getElementById('noteText').value.trim();
+     if (!text) return alert('নোট লিখুন!');
+     const now = new Date().toISOString();
+     if (window.editingNoteId) {
+       const n = (window.db.notes || []).find(x => x.id === window.editingNoteId);
+       if (!n) return closeNotesModal();
+       if (n.createdBy !== currentUserEmail) return alert('দুঃখিত! এটি আপনার নোট নয়।');
+       dbRef('notes/' + n.id).set({ id: n.id, title: title, text: text, createdBy: n.createdBy, creatorName: n.creatorName, createdAt: n.createdAt, updatedAt: now }).then(() => { logActivity('নোট এডিট', (title || 'নোট') + ' এডিট করা হয়েছে।'); closeNotesModal(); });
+     } else {
+       const id = 'NOTE-' + Date.now().toString(36).toUpperCase();
+       dbRef('notes/' + id).set({ id: id, title: title, text: text, createdBy: currentUserEmail, creatorName: window.currentUserName || currentUserEmail, createdAt: now, updatedAt: now }).then(() => { logActivity('নোট', (title || 'নোট') + ' যোগ করা হয়েছে।'); closeNotesModal(); });
+     }
+   };
+   window.deleteNote = function(noteId) {
+     const n = (window.db.notes || []).find(x => x.id === noteId);
+     if (!n) return;
+     if (n.createdBy !== currentUserEmail) return alert('দুঃখিত! এটি আপনার নোট নয়, ডিলিট করা যাবে না।');
+     if (!confirm('এই নোটটি ডিলিট করবেন?')) return;
+     dbRef('notes/' + noteId).remove().then(() => { logActivity('নোট ডিলিট', (n.title || 'নোট') + ' ডিলিট করা হয়েছে।'); renderNotes(); });
+   };
+
 
   // কোনো নোটিফিকেশনে চাপ দিলে: সেটা পড়া হবে, সংখ্যা কমবে, তারপর ওই জায়গায় যাবে
   window.notifOpen = function(key, action) {
@@ -2720,7 +2771,7 @@ window.openNewSale = function() {
     set: function(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
     del: function(k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
-  var COLLECTIONS = ['products', 'batches', 'srs', 'parties', 'suppliers', 'transactions', 'partyRequests', 'pendingSales', 'approvedSales', 'deliveries', 'activityLogs', 'srTargets', 'orders'];
+  var COLLECTIONS = ['products', 'batches', 'srs', 'parties', 'suppliers', 'transactions', 'partyRequests', 'pendingSales', 'approvedSales', 'deliveries', 'activityLogs', 'srTargets', 'orders', 'notes'];
   var OBJ_COLLECTIONS = ['companyDetails', 'dashboardOverrides'];
 
   function currentBid() {
