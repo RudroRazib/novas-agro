@@ -2149,6 +2149,8 @@ function makePartySelectSearchable(selectEl) {
       dmgS.items.sort(function(a, b) { return b.ord - a.ord; });
     }
 
+    // নতুন (অপড়া) নোটিফিকেশন সবার আগে — প্রত্যেক বিভাগে, আগের সাজানো অটুট রেখে
+    [dueS, nocollS, delS, stockS, supS, dmgS].forEach(function(s) { s.items = s.items.filter(function(it) { return !isRead(it.key); }).concat(s.items.filter(function(it) { return isRead(it.key); })); });
     var all = [dueS, nocollS, delS, stockS, supS, dmgS].filter(function(s) { return s.items.length > 0; });
     var unread = 0, total = 0;
     all.forEach(function(s) { s.items.forEach(function(it) { total++; if (!isRead(it.key)) unread++; }); });
