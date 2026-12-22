@@ -566,7 +566,7 @@ body.modal-open {
 <div class="modal" id="partyStatementModal" style="z-index: 130; align-items: center; justify-content: center; padding: 10px;">
   <div class="modal-box" style="border-radius: 16px; width: 100%; max-width: 800px; max-height: 95vh; padding: 0; background: white;">
     <div class="inv-header-action" id="statementActionHeader" style="background: #F8FAFC; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0;">
-      <h3 style="margin: 0; color: var(--text); font-size: 18px; font-weight: 700;">লেজার স্টেটমেন্ট</h3>
+      <h3 style="margin: 0; color: var(--text); font-size: 18px; font-weight: 700;">পার্টি স্টেটমেন্ট রিপোর্ট</h3>
       <div style="display: flex; gap: 10px;">
         
         
@@ -574,7 +574,7 @@ body.modal-open {
       </div>
     </div>
     <div style="background: white; padding: 0; overflow-y: auto; max-height: calc(95vh - 60px);">
-        <div id="statementPrintArea" style="padding: 20px; display:none;"></div><div id="statementPdfWrap" class="pdf-preview-wrap"><div id="statementPdfLoading" class="pdf-loading">⏳ PDF তৈরি হচ্ছে...</div><img id="statementPdfPreview" style="display:none;" alt="Statement PDF"></div><div class="pdf-viewer-bar"><button onclick="printPdfDoc('statement')"><i class="fa-solid fa-print"></i> প্রিন্ট</button><button onclick="sharePdfDoc('statement')"><i class="fa-solid fa-share-nodes"></i> শেয়ার</button><button onclick="downloadPdfDoc('statement')"><i class="fa-solid fa-download"></i> ডাউনলোড</button><select id="statementPaperSize" onchange="changePaperSize('statement', this.value)"><option value="A4">A4</option><option value="Letter">Letter</option></select></div>
+        <div id="statementFilterBar" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:#fff;border-bottom:1px solid #e2e8f0;"><select id="stmtRangePreset" onchange="applyStatementRange()" style="padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-weight:600;"><option value="year">এই বছর</option><option value="month">এই মাস</option><option value="lastMonth">গত মাস</option><option value="all">সব সময়</option><option value="custom">কাস্টম</option></select><input type="date" id="stmtFrom" onchange="applyStatementRange(true)" style="padding:7px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;"><span style="color:#7C3AED;font-weight:bold;">—</span><input type="date" id="stmtTo" onchange="applyStatementRange(true)" style="padding:7px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;"></div><div id="statementPrintArea" style="padding: 20px; display:none;"></div><div id="statementPdfWrap" class="pdf-preview-wrap"><div id="statementPdfLoading" class="pdf-loading">⏳ PDF তৈরি হচ্ছে...</div><img id="statementPdfPreview" style="display:none;" alt="Statement PDF"></div><div class="pdf-viewer-bar"><button onclick="printPdfDoc('statement')"><i class="fa-solid fa-print"></i> প্রিন্ট</button><button onclick="sharePdfDoc('statement')"><i class="fa-solid fa-share-nodes"></i> শেয়ার</button><button onclick="downloadPdfDoc('statement')"><i class="fa-solid fa-download"></i> ডাউনলোড</button><select id="statementPaperSize" onchange="changePaperSize('statement', this.value)"><option value="A4">A4</option><option value="Letter">Letter</option></select></div>
         <div id="statementImageContainer" style="display:none; text-align:center; padding: 20px;">
             <p style="font-weight: bold; color: #15803D; font-size: 15px; margin-bottom: 15px;">✅ স্টেটমেন্ট তৈরি হয়েছে।</p>
             <img id="generatedStatementImg" style="width: 100%; height: auto; border: 1px solid #ddd; border-radius: 12px; margin-bottom: 20px;">
@@ -678,7 +678,7 @@ body.modal-open {
           <div class="feature-card" onclick="switchView('cashBook')"><div class="fc-icon" style="background:linear-gradient(135deg,#059669,#047857);"><i class="fa-solid fa-book"></i></div><div class="fc-title">ক্যাশবুক</div></div>
         </div>
       </div>
-    <div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.8.40 (2026-12-22 19:54)</div></section>
+    <div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.8.43 (2026-12-22 20:22)</div></section>
 
     <div class="glass-content" id="otherViewsContainer" style="display:none;">
       <section id="totalSales" class="view"><div class="section-title">মোট সেলস <button class="btn-add" onclick="switchView('dashboard')" style="background:#F1F5F9; color:#475569; box-shadow:none;">← ফিরে যান</button></div><input type="text" id="totalSalesSearchInput" placeholder="🔍 কাস্টমার বা ইনভয়েস সার্চ করুন..." oninput="renderTotalSales(this.value)"><div id="totalSalesList" style="display:flex; flex-direction:column; gap:10px;"></div></section>
@@ -695,7 +695,7 @@ body.modal-open {
       <section id="dues" class="view"><div class="section-title">দেনা-পাওনা <button class="btn-add" onclick="switchView('dashboard')" style="background:#F1F5F9; color:#475569; box-shadow:none;">← ফিরে যান</button></div><div style="margin-bottom: 25px;"><h4 style="color: var(--red); font-size: 16px; margin-bottom: 10px;"><i class="fa-solid fa-arrow-up"></i> পাওনা (পাবো)</h4><div class="table-wrap"><table style="min-width: 100%;"><thead><tr><th>পার্টির নাম</th><th style="text-align:right;">পরিমাণ</th></tr></thead><tbody id="receivableListBody"></tbody></table></div></div><div><h4 style="color: var(--orange); font-size: 16px; margin-bottom: 10px;"><i class="fa-solid fa-arrow-down"></i> দেনা (দিবো)</h4><div class="table-wrap"><table style="min-width: 100%;"><thead><tr><th>সাপ্লায়ারের নাম</th><th style="text-align:right;">পরিমাণ</th></tr></thead><tbody id="payableListBody"></tbody></table></div></div></section>
       <section id="parties" class="view"><div class="section-title">পার্টি লিস্ট <button class="btn-add" onclick="openForm('party')">+ নতুন</button></div><input type="text" id="partySearchInput" placeholder="🔍 পার্টির নাম, ফোন বা ঠিকানা দিয়ে সার্চ করুন..." oninput="renderParties(this.value)"><div id="partyFilterInfo" style="margin:8px 0 0;"></div><div id="partiesTable"></div></section>
       <section id="suppliers" class="view"><div class="section-title">সাপ্লায়ার লিস্ট</div><div id="suppliersTable"></div></section>
-      <section id="products" class="view"><div class="section-title">পণ্য ও স্টক</div><input type="text" id="productSearchInput" placeholder="🔍 পণ্যের নাম, কোড বা সাপ্লায়ার সার্চ করুন..." oninput="renderProducts(this.value)"><div id="diagLine" style="text-align:center;color:#94A3B8;font-size:11px;padding:8px 0 2px;">লোড হচ্ছে…</div><div id="productsList"></div><div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.8.40 (2026-12-22 19:54)</div></section>
+      <section id="products" class="view"><div class="section-title">পণ্য ও স্টক</div><input type="text" id="productSearchInput" placeholder="🔍 পণ্যের নাম, কোড বা সাপ্লায়ার সার্চ করুন..." oninput="renderProducts(this.value)"><div id="diagLine" style="text-align:center;color:#94A3B8;font-size:11px;padding:8px 0 2px;">লোড হচ্ছে…</div><div id="productsList"></div><div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.8.43 (2026-12-22 20:22)</div></section>
       <section id="users" class="view"><div class="section-title">ইউজার (SR)</div><div id="srTable"></div></section>
       <section id="delivery" class="view">
         <div class="section-title">ডেলিভারি ট্র্যাকিং <button class="btn-add" onclick="switchView('dashboard')" style="background:#F1F5F9; color:#475569; box-shadow:none;">← ফিরে যান</button></div>
@@ -756,7 +756,7 @@ body.modal-open {
       <div class="side-menu-item" onclick="switchView('users')"><div class="side-menu-left"><i class="fa-solid fa-user-tie"></i> ইউজার (SR)</div></div>
       <div class="side-menu-item" onclick="logoutUser()" style="color: var(--red);"><div class="side-menu-left"><i class="fa-solid fa-right-from-bracket" style="color:var(--red)"></i> লগআউট</div></div>
     </div>
-    <div class="version-text">Novas Agro SR | ভার্সন: ২.৮.৪০</div>
+    <div class="version-text">Novas Agro SR | ভার্সন: ২.৮.৪৩</div>
   </aside>
 
   <div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">তথ্য দিন</h3><button class="close-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></div><form id="dataForm" autocomplete="off"><div id="formFields"></div><div class="form-actions"><button type="button" class="btn-cancel" onclick="closeModal()">বাতিল</button><button type="submit" class="btn-submit" id="submitBtn">সংরক্ষণ</button></div></form></div></div>
@@ -1504,7 +1504,127 @@ hideNSCustomerList(); window.currentSaleItems = txn.items ? JSON.parse(JSON.stri
   };
   window.renderDuesView = function() { let recHtml = ''; window.db.parties.forEach(p => { let due = calculatePartyDue(p); if (due > 0) { recHtml += `<tr onclick="openPartyProfile('${p.id}')" style="cursor:pointer;"><td style="font-weight:600; color:var(--primary);">${esc(p.name)}</td><td style="color:var(--red); font-weight:600; text-align:right;">৳ ${due.toFixed(2)}</td></tr>`; } }); if(!recHtml) recHtml = '<tr><td colspan="2" style="text-align:center; padding:20px; color:#999;">কোনো পাওনা নেই</td></tr>'; document.getElementById('receivableListBody').innerHTML = recHtml; let payHtml = ''; window.db.suppliers.forEach(s => { let due = calculateSupplierDue(s.id); if (due > 0) { payHtml += `<tr><td style="font-weight:600;">${esc(s.name)}</td><td style="color:var(--orange); font-weight:600; text-align:right;">৳ ${due.toFixed(2)}</td></tr>`; } }); if(!payHtml) payHtml = '<tr><td colspan="2" style="text-align:center; padding:20px; color:#999;">কোনো দেনা নেই</td></tr>'; document.getElementById('payableListBody').innerHTML = payHtml; };
   window.openPartyProfile = function(id) {
-  window.showPartyStatement = function(partyId) { if(!partyId) return; const party = window.db.parties.find(p => p.id === partyId); if(!party) return; let txns = window.db.transactions.filter(t => t.partyId === partyId && !t.isVoided && t.type !== 'sample'); txns.sort((a, b) => new Date(a.date) - new Date(b.date)); let previousDue = Number(party.previousDue || 0); let currentBalance = previousDue; let rowsHtml = ''; if(previousDue !== 0) { rowsHtml += `<tr><td style="text-align:center;">-</td><td>পূর্বের বাকি (Opening Balance)</td><td style="text-align:right;">${previousDue > 0 ? '৳ ' + previousDue.toFixed(2) : '-'}</td><td style="text-align:right;">${previousDue < 0 ? '৳ ' + Math.abs(previousDue).toFixed(2) : '-'}</td><td style="text-align:right; font-weight:bold;">৳ ${currentBalance.toFixed(2)}</td></tr>`; } txns.forEach(t => { let debit = 0; let credit = 0; let description = ''; if(t.type === 'sales') { debit = Number(t.total || 0); credit = Number(t.paid || 0); description = `বিক্রয় (ইনভয়েস: ${t.invoiceNo || 'N/A'})`; } else if(t.type === 'sales_return') { debit = Number(t.paid || 0); credit = Number(t.total || 0); description = `বিক্রয় রিটার্ন`; } else if(t.type === 'cash_in' || t.type === 'due_collect') { credit = Number(t.amount || t.paid || 0); description = `নগদ জমা / বাকি আদায়`; } else if(t.type === 'goods_settlement') { credit = Number(t.amount || 0); description = 'পণ্য দিয়ে শোধ' + (t.note ? ' — ' + t.note.replace('পণ্য দিয়ে শোধ - ', '') : ''); } currentBalance = currentBalance + debit - credit; if(debit > 0 || credit > 0) { rowsHtml += `<tr><td style="text-align:center;">${new Date(t.date).toLocaleDateString('en-GB')}</td><td>${description}</td><td style="text-align:right;">${debit > 0 ? '৳ ' + debit.toFixed(2) : '-'}</td><td style="text-align:right;">${credit > 0 ? '৳ ' + credit.toFixed(2) : '-'}</td><td style="text-align:right; font-weight:bold;">৳ ${currentBalance.toFixed(2)}</td></tr>`; } }); if(rowsHtml === '') { rowsHtml = `<tr><td colspan="5" style="text-align:center; padding: 20px;">কোনো লেনদেন পাওয়া যায়নি</td></tr>`; } const companyName = window.db.companyDetails?.name || 'Novas Agro Distribution'; const companyPhone = window.db.companyDetails?.phone || '01743002000'; const companyAddress = window.db.companyDetails?.address || 'Dhaka, Bangladesh'; const dateStr = new Date().toLocaleDateString('en-GB'); const statementHTML = `<div style="font-family: Arial, sans-serif; color: #000; font-size: 12px; line-height: 1.5;"><div style="display: flex; justify-content: space-between; border-bottom: 2px solid #4338ca; padding-bottom: 10px; margin-bottom: 15px;"><div><h2 style="margin: 0 0 5px 0; font-size: 22px; color: #4338ca;">${esc(companyName)}</h2><div>${esc(companyAddress)}</div><div>Phone: ${esc(companyPhone)}</div></div><div style="text-align: right;"><h1 style="margin: 0 0 5px 0; font-size: 20px; color: #333;">লেজার স্টেটমেন্ট</h1><div>তারিখ: ${dateStr}</div></div></div><div style="background: #F8FAFC; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 20px;"><div style="display: flex; justify-content: space-between;"><div><div style="font-size: 11px; color: #64748B; margin-bottom: 4px;">কাস্টমারের নাম:</div><div style="font-size: 16px; font-weight: bold; color: #1E293B;">${esc(party.name)}</div></div><div style="text-align: right;"><div style="font-size: 11px; color: #64748B; margin-bottom: 4px;">মোবাইল:</div><div style="font-size: 14px; font-weight: bold;">${esc(party.phone || 'N/A')}</div></div></div></div><table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;"><thead><tr style="background: #eff6ff; color: #1e40af;"><th style="border: 1px solid #c7d2fe; padding: 8px; text-align: center; width: 15%;">তারিখ</th><th style="border: 1px solid #c7d2fe; padding: 8px; text-align: left; width: 40%;">বিবরণ</th><th style="border: 1px solid #c7d2fe; padding: 8px; text-align: right; width: 15%;">বিক্রয় (Debit)</th><th style="border: 1px solid #c7d2fe; padding: 8px; text-align: right; width: 15%;">জমা (Credit)</th><th style="border: 1px solid #c7d2fe; padding: 8px; text-align: right; width: 15%;">ব্যালেন্স</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr style="background: #F8FAFC; font-weight: bold;"><td colspan="4" style="border: 1px solid #c7d2fe; padding: 10px; text-align: right;">সর্বমোট বাকি (Current Due):</td><td style="border: 1px solid #c7d2fe; padding: 10px; text-align: right; color: ${currentBalance > 0 ? '#DC2626' : '#059669'}; font-size: 14px;">৳ ${currentBalance.toFixed(2)}</td></tr></tfoot></table><div style="text-align: center; font-size: 10px; color: #888; margin-top: 30px;">এটি একটি কম্পিউটার জেনারেটেড স্টেটমেন্ট।</div></div>`; document.getElementById('statementPrintArea').innerHTML = statementHTML; document.getElementById('partyStatementModal').classList.add('open'); if (window.preparePdfDoc) window.preparePdfDoc('statement'); };
+  window.bnDigits = function(s) { return String(s).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)); };
+  window.bnMoney = function(n) { return '৳ ' + window.bnDigits(Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); };
+  window.stmtDateKey = function(d) { const x = new Date(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+  window.showPartyStatement = function(partyId) {
+    if (!partyId) return;
+    window.currentStatementPartyId = partyId;
+    window.currentProfilePartyId = partyId;
+    const today = new Date();
+    window.statementRange = { preset: 'year', from: today.getFullYear() + '-01-01', to: window.stmtDateKey(today) };
+    const presetEl = document.getElementById('stmtRangePreset');
+    const fromEl = document.getElementById('stmtFrom');
+    const toEl = document.getElementById('stmtTo');
+    if (presetEl) presetEl.value = 'year';
+    if (fromEl) fromEl.value = window.statementRange.from;
+    if (toEl) toEl.value = window.statementRange.to;
+    window.renderPartyStatement();
+    document.getElementById('partyStatementModal').classList.add('open');
+    if (window.preparePdfDoc) window.preparePdfDoc('statement');
+  };
+  window.applyStatementRange = function(custom) {
+    const presetEl = document.getElementById('stmtRangePreset');
+    const fromEl = document.getElementById('stmtFrom');
+    const toEl = document.getElementById('stmtTo');
+    const today = new Date();
+    let preset = custom ? 'custom' : (presetEl ? presetEl.value : 'year');
+    if (custom && presetEl) presetEl.value = 'custom';
+    let from = fromEl ? fromEl.value : '';
+    let to = toEl ? toEl.value : '';
+    if (preset === 'year') { from = today.getFullYear() + '-01-01'; to = window.stmtDateKey(today); }
+    else if (preset === 'month') { from = window.stmtDateKey(new Date(today.getFullYear(), today.getMonth(), 1)); to = window.stmtDateKey(today); }
+    else if (preset === 'lastMonth') { from = window.stmtDateKey(new Date(today.getFullYear(), today.getMonth() - 1, 1)); to = window.stmtDateKey(new Date(today.getFullYear(), today.getMonth(), 0)); }
+    else if (preset === 'all') { from = '2000-01-01'; to = window.stmtDateKey(today); }
+    if (fromEl) fromEl.value = from;
+    if (toEl) toEl.value = to;
+    window.statementRange = { preset: preset, from: from, to: to };
+    window.renderPartyStatement();
+    if (window.preparePdfDoc) window.preparePdfDoc('statement');
+  };
+  window.renderPartyStatement = function() {
+    const party = window.db.parties.find(p => p.id === window.currentStatementPartyId);
+    if (!party) return;
+    const range = window.statementRange || { from: '2000-01-01', to: '2999-12-31' };
+    const effectOf = function(t) {
+      if (t.type === 'sales') return Number(t.total || 0) - Number(t.paid || 0);
+      if (t.type === 'sales_return') return -(Number(t.total || 0) - Number(t.paid || 0));
+      if (t.type === 'cash_in' || t.type === 'due_collect') return -Number(t.amount || t.paid || 0);
+      if (t.type === 'goods_settlement') { const credit = Number(t.amount || 0); return -credit; }
+      return 0;
+    };
+    let txns = window.db.transactions.filter(t => t.partyId === party.id && !t.isVoided && t.type !== 'sample');
+    txns.sort((a, b) => new Date(a.date) - new Date(b.date));
+    let balance = Number(party.previousDue || 0);
+    txns.forEach(t => { if (window.stmtDateKey(t.date) < range.from) balance += effectOf(t); });
+    const opening = balance;
+    let rowsHtml = '';
+    let rowIndex = 0;
+    let totalItems = 0;
+    const rowBg = () => (rowIndex++ % 2 === 1 ? 'background:#EAF5EA;' : 'background:#ffffff;');
+    const cell = 'padding:8px 6px;vertical-align:top;border-bottom:1px solid #e2e8f0;';
+    if (opening !== 0) {
+      rowsHtml += '<tr style="' + rowBg() + '"><td style="' + cell + 'color:#64748B;">-</td><td style="' + cell + 'font-weight:bold;">প্রারম্ভিক বকেয়া</td><td style="' + cell + 'text-align:right;">-</td><td style="' + cell + 'text-align:right;">-</td><td style="' + cell + 'text-align:right;font-weight:bold;">' + window.bnMoney(opening) + '</td></tr>';
+    }
+    txns.forEach(t => {
+      const key = window.stmtDateKey(t.date);
+      if (key < range.from || key > range.to) return;
+      let title = '', total = 0, paid = 0, due = 0, detail = '';
+      if (t.type === 'sales' || t.type === 'sales_return') {
+        title = t.type === 'sales' ? 'বিক্রয়' : 'বিক্রয় রিটার্ন';
+        total = Number(t.total || 0); paid = Number(t.paid || 0);
+        due = t.type === 'sales' ? total - paid : -(total - paid);
+        const items = Array.isArray(t.items) ? t.items : [];
+        totalItems += items.length;
+        detail = items.map(item => {
+          const prod = (window.db.products || []).find(p => p.id === item.productId);
+          const name = item.name || (prod && prod.name) || 'পণ্য';
+          const bonus = Number(item.bonus || 0);
+          const pack = window.packSizeEn ? window.packSizeEn(item.packSize || (prod && prod.packSize) || '') : '';
+          return '<div style="margin-top:6px;"><div style="font-weight:600;">' + esc(name) + (pack ? ' <span style="color:#64748B;font-weight:500;">(' + esc(pack) + ')</span>' : '') + '</div><div style="color:#475569;font-size:11px;">' + window.bnDigits(item.qty) + (bonus ? ' + বোনাস ' + window.bnDigits(bonus) : '') + ' হার: ' + window.bnMoney(item.rate) + '</div></div>';
+        }).join('');
+      } else if (t.type === 'cash_in' || t.type === 'due_collect') {
+        title = 'বাকি আদায়'; total = Number(t.amount || t.paid || 0); paid = total; due = 0;
+      } else if (t.type === 'goods_settlement') {
+        title = 'পণ্য দিয়ে শোধ' + (t.note ? ' — ' + t.note.replace('পণ্য দিয়ে শোধ - ', '') : '');
+        total = Number(t.amount || 0); paid = total; due = 0;
+      } else return;
+      balance += effectOf(t);
+      const dateBn = window.bnDigits(new Date(t.date).toLocaleDateString('en-GB'));
+      const invNo = t.invoiceNo ? '<div style="color:#64748B;font-size:11px;">' + esc(t.invoiceNo) + '</div>' : '';
+      rowsHtml += '<tr style="' + rowBg() + '">'
+        + '<td style="' + cell + 'white-space:nowrap;">' + dateBn + invNo + '</td>'
+        + '<td style="' + cell + '"><div style="font-weight:bold;">' + esc(title) + '</div>' + detail + '</td>'
+        + '<td style="' + cell + 'text-align:right;white-space:nowrap;">' + window.bnMoney(total) + '</td>'
+        + '<td style="' + cell + 'text-align:right;white-space:nowrap;">' + window.bnMoney(paid) + '</td>'
+        + '<td style="' + cell + 'text-align:right;white-space:nowrap;">' + window.bnMoney(due) + '<div style="border-top:1px solid #94A3B8;margin-top:3px;padding-top:3px;font-weight:bold;">' + window.bnMoney(balance) + '</div></td></tr>';
+    });
+    if (!rowsHtml) rowsHtml = '<tr><td colspan="5" style="text-align:center;padding:20px;">লেনদেন নেই</td></tr>';
+    const companyName = window.db.companyDetails?.name || 'Novas Agro';
+    const companyPhone = window.db.companyDetails?.phone || '01743002000';
+    const companyAddress = window.db.companyDetails?.address || 'Dhaka';
+    const fromBn = window.bnDigits(range.from.split('-').reverse().join('/'));
+    const toBn = window.bnDigits(range.to.split('-').reverse().join('/'));
+    const logoEl = document.querySelector ? document.querySelector('.login-logo') : null;
+    const logoSrc = logoEl && logoEl.src ? logoEl.src : '';
+    const companyEmail = window.db.companyDetails?.email || '';
+    const statementHTML = '<div style="color:#000;font-size:12px;line-height:1.5;">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;background:#DCEEDC;border-bottom:2px solid #9C6128;padding:12px 14px;margin-bottom:12px;border-radius:8px;">'
+      + '<div style="display:flex;align-items:center;gap:12px;">' + (logoSrc ? '<img src="' + logoSrc + '" style="width:60px;height:60px;object-fit:contain;">' : '')
+      + '<div><h2 style="margin:0 0 3px 0;font-size:20px;color:#000000;font-weight:bold;">' + esc(companyName) + '</h2><div style="font-size:12px;color:#555;">Phone: ' + esc(companyPhone) + '</div>' + (companyEmail ? '<div style="font-size:12px;color:#555;">Email: ' + esc(companyEmail) + '</div>' : '') + '<div style="font-size:12px;color:#555;">Address: ' + esc(companyAddress) + '</div></div></div>'
+      + '<div style="text-align:right;"><h1 style="margin:0 0 4px 0;font-size:18px;color:#074104;font-weight:bold;border-bottom:2px solid #9C6128;padding-bottom:2px;display:inline-block;">পার্টি স্টেটমেন্ট রিপোর্ট</h1><div style="font-size:12px;color:#555;">' + fromBn + ' — ' + toBn + '</div></div></div>'
+      + '<div style="background:#F8FAFC;padding:12px 15px;border-radius:8px;border:1px solid #e2e8f0;margin-bottom:14px;display:flex;justify-content:space-between;">'
+      + '<div><div style="font-size:11px;color:#64748B;">পার্টি:</div><div style="font-size:16px;font-weight:bold;">' + esc(party.name) + '</div></div>'
+      + '<div style="text-align:right;"><div style="font-size:11px;color:#64748B;">মোবাইল:</div><div style="font-size:14px;font-weight:bold;">' + esc(party.phone || 'N/A') + '</div></div></div>'
+      + '<table style="width:100%;border-collapse:collapse;">'
+      + '<thead><tr style="color:#334155;font-size:11px;"><th style="text-align:left;padding:6px;border-bottom:2px solid #cbd5e1;">তারিখ ও ইনভয়েস</th><th style="text-align:left;padding:6px;border-bottom:2px solid #cbd5e1;">লেনদেনের বিস্তারিত</th><th style="text-align:right;padding:6px;border-bottom:2px solid #cbd5e1;">মোট</th><th style="text-align:right;padding:6px;border-bottom:2px solid #cbd5e1;">পরিশোধিত</th><th style="text-align:right;padding:6px;border-bottom:2px solid #cbd5e1;">বাকি<div>ব্যালেন্স</div></th></tr></thead>'
+      + '<tbody>' + rowsHtml + '</tbody></table>'
+      + '<div style="background:#074104;color:#fff;display:flex;margin-top:14px;border-radius:8px;overflow:hidden;">'
+      + '<div style="flex:1;padding:12px 16px;"><div style="font-size:12px;opacity:.85;">মোট আইটেম</div><div style="font-size:20px;font-weight:bold;">' + window.bnDigits(totalItems) + '</div></div>'
+      + '<div style="flex:1;padding:12px 16px;border-left:1px solid rgba(255,255,255,.4);"><div style="font-size:12px;opacity:.85;">মোট পাওনা</div><div style="font-size:20px;font-weight:bold;">' + window.bnMoney(balance) + '</div></div></div>'
+      + '<div style="text-align:center;font-size:10px;color:#888;margin-top:16px;">কম্পিউটার জেনারেটেড স্টেটমেন্ট।</div></div>';
+    document.getElementById('statementPrintArea').innerHTML = statementHTML;
+  };
   window.closePartyStatementModal = function() { document.getElementById('partyStatementModal').classList.remove('open'); hideStatementImage(); };
   window.downloadStatementImage = function() { const element = document.getElementById('statementPrintArea'); const btn = document.getElementById('btnDownloadStatement'); const originalText = btn.innerHTML; btn.innerHTML = '⏳...'; btn.disabled = true; const originalStyle = element.getAttribute('style') || ''; element.style.width = '794px'; element.style.maxWidth = '794px'; element.style.padding = '40px'; element.style.background = '#ffffff'; setTimeout(() => { html2canvas(element, { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false }).then(canvas => { canvas = window.toA4Canvas(canvas); window.currentStatementDataUrl = window.canvasToA4Jpeg(canvas); window.currentStatementBlob = null; fetch(window.currentStatementDataUrl).then(r => r.blob()).then(b => { window.currentStatementBlob = b; }).catch(() => {}); element.setAttribute('style', originalStyle); document.getElementById('generatedStatementImg').src = window.currentStatementDataUrl; document.getElementById('statementPrintArea').style.display = 'none'; document.getElementById('statementImageContainer').style.display = 'block'; document.getElementById('statementActionHeader').style.display = 'none'; btn.innerHTML = originalText; btn.disabled = false; }).catch(err => { alert('স্টেটমেন্ট তৈরি করতে সমস্যা হয়েছে।'); element.setAttribute('style', originalStyle); btn.innerHTML = originalText; btn.disabled = false; }); }, 100); };
   window.hideStatementImage = function() { document.getElementById('generatedStatementImg').src = ''; document.getElementById('statementImageContainer').style.display = 'none'; document.getElementById('statementPrintArea').style.display = 'none'; document.getElementById('statementActionHeader').style.display = 'flex'; };
@@ -2936,7 +3056,7 @@ function makePartySelectSearchable(selectEl) {
 </script>
 <script>
 /* অটো-আপডেট: নতুন ভার্সন লাইভ হলে নিজে থেকে রিলোড (2026-12-21) */
-(function(){ var APP_VERSION='2.8.40'; window.APP_VERSION=APP_VERSION;
+(function(){ var APP_VERSION='2.8.43'; window.APP_VERSION=APP_VERSION;
 function newer(a,b){var x=a.split('.').map(Number),y=b.split('.').map(Number);for(var i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i];}return false;}
 window.__isNewerVersion=newer;
 function modalOpen(){var ms=document.querySelectorAll('.modal');for(var i=0;i<ms.length;i++){if(ms[i].style.display&&ms[i].style.display!=='none')return true;}return false;}
