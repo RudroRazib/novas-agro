@@ -599,7 +599,7 @@ html.no-scroll, body.no-scroll {
           <div class="feature-card" onclick="switchView('srTargetsList')"><div class="fc-icon" style="background:linear-gradient(135deg,#F59E0B,#B45309);"><i class="fa-solid fa-bullseye"></i></div><div class="fc-title">SR টার্গেট</div></div>
         </div>
       </div>
-    <div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.9.45 (2026-12-22 20:22)</div></section>
+    <div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.9.47 (2026-12-22 20:32)</div></section>
 
     <div class="glass-content" id="otherViewsContainer" style="display:none;">
       <section id="notes" class="view"><div class="section-title">নোট <span style="display:flex; gap:8px;"><button class="btn-add" onclick="openNoteForm()">+ নতুন নোট</button><button class="btn-add" onclick="switchView('dashboard')" style="background:#F1F5F9; color:#475569; box-shadow:none;">← ফিরে যান</button></span></div><div id="notesList"></div></section>
@@ -683,7 +683,7 @@ html.no-scroll, body.no-scroll {
         <span class="back-btn" onclick="switchView('srTargetsList')"><i class="fa-solid fa-arrow-left"></i> SR লিস্টে ফিরে যান</span>
         <div id="srProfileContent"></div>
       </section>
-      <section id="products" class="view"><div class="section-title">পণ্য ও স্টক <button class="btn-add" onclick="openForm('product')">+ পণ্য</button></div><input type="text" id="productSearchInput" placeholder="🔍 সার্চ..." oninput="renderProducts(this.value)"><div id="diagLine" style="text-align:center;color:#94A3B8;font-size:11px;padding:8px 0 2px;">লোড হচ্ছে…</div><div id="productsList"></div><div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.9.45 (2026-12-22 20:22)</div></section>
+      <section id="products" class="view"><div class="section-title">পণ্য ও স্টক <button class="btn-add" onclick="openForm('product')">+ পণ্য</button></div><input type="text" id="productSearchInput" placeholder="🔍 সার্চ..." oninput="renderProducts(this.value)"><div id="diagLine" style="text-align:center;color:#94A3B8;font-size:11px;padding:8px 0 2px;">লোড হচ্ছে…</div><div id="productsList"></div><div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.9.47 (2026-12-22 20:32)</div></section>
       <section id="users" class="view"><div class="section-title">ইউজার (SR) <button class="btn-add" onclick="openForm('sr')">+ নতুন</button> <button class="btn-add" style="background:#0EA5E9;" onclick="repairSRLogins(this)">🔐 SR লগইন চালু করুন</button></div><div id="srTable"></div></section>
     </div>
   </main>
@@ -722,7 +722,7 @@ html.no-scroll, body.no-scroll {
       <div class="side-menu-item" onclick="switchView('settings')"><div class="side-menu-left"><i class="fa-solid fa-gear"></i> সেটিংস</div></div>
       <div class="side-menu-item" onclick="logoutUser()" style="color: var(--red);"><div class="side-menu-left"><i class="fa-solid fa-right-from-bracket" style="color:var(--red)"></i> লগআউট</div></div>
     </div>
-    <div class="version-text">Novas Agro | ভার্সন: ২.৯.৪৫</div>
+    <div class="version-text">Novas Agro | ভার্সন: ২.৯.৪৭</div>
   </aside>
 
   <div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">তথ্য দিন</h3><button class="close-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></div><form id="dataForm" autocomplete="off"><div id="formFields"></div><div class="form-actions"><button type="button" class="btn-cancel" onclick="closeModal()">বাতিল</button><button type="submit" class="btn-submit" id="submitBtn">সংরক্ষণ</button></div></form></div></div>
@@ -750,7 +750,7 @@ html.no-scroll, body.no-scroll {
       <div class="ns-form-row"><div class="ns-label">তারিখ</div><div class="ns-input-group"><input type="date" id="nsDate" onchange="document.getElementById('nsInvoiceDate').innerText = this.value ? new Date(this.value + 'T12:00:00').toLocaleDateString('en-GB') : ''"></div></div>
       <div class="ns-customer-box" style="padding: 0; border: none; background: transparent;">
     <select id="nsCustomer" required style="display: none;"><option value="">কাস্টমার যোগ করুন</option></select>
-    <div id="nsCustomer_display" onclick="openCustomerSearchModal('nsCustomer_display', 'nsCustomer')" style="padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; cursor: pointer; color: #64748B; display: flex; justify-content: space-between; align-items: center;">
+    <div id="nsCustomer_display" onclick="openCustomerSearchModal('nsCustomer_display', 'nsCustomer', true)" style="padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; cursor: pointer; color: #64748B; display: flex; justify-content: space-between; align-items: center;">
         <span>কাস্টমার সার্চ করুন...</span>
         <i class="fa-solid fa-search" style="font-size: 14px;"></i>
     </div>
@@ -2528,9 +2528,10 @@ html.no-scroll, body.no-scroll {
 window.customerSearchTargetDisplay = null;
 window.customerSearchTargetInput = null;
 
-window.openCustomerSearchModal = function(displayId, inputId) {
+window.openCustomerSearchModal = function(displayId, inputId, showDue) {
     window.customerSearchTargetDisplay = displayId;
     window.customerSearchTargetInput = inputId;
+    window.customerSearchShowDue = !!showDue;
     document.getElementById('customerSearchInputNew').value = '';
     renderCustomerSearchList('');
     document.getElementById('customerSearchModal').classList.add('open');
@@ -2561,7 +2562,7 @@ window.renderCustomerSearchList = function(searchTerm) {
     listContainer.innerHTML = filtered.map(p => `
         <div class="cust-search-item" data-id="${p.id}" data-name="${p.name}" data-phone="${p.phone || ''}" onclick="selectCustomerFromSearch(this)" style="padding: 12px 15px; border-bottom: 1px solid #e2e8f0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
             <div style="font-weight: 600; color: var(--text); font-size: 15px;">${p.name}</div>
-            <div style="font-size: 12px; color: var(--text-muted);">${p.phone || ''}</div>
+            <div style="font-size: 13px; font-weight: 700; color: ${window.customerSearchShowDue ? (calculatePartyDue(p) > 0 ? '#DC2626' : '#059669') : 'var(--text-muted)'};">${window.customerSearchShowDue ? 'বাকি: ৳ ' + Number(calculatePartyDue(p) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : (p.phone || '')}</div>
         </div>
     `).join('');
 };
@@ -2713,7 +2714,7 @@ window.openQuickForm = function(type, editId = null, preSelectedId = null) {
 
                 displayDiv.onclick = function() {
                     if (isSupplierForm) openSupplierSearchModal(displayId, targetSelect.id);
-                    else openCustomerSearchModal(displayId, targetSelect.id);
+                    else openCustomerSearchModal(displayId, targetSelect.id, type === 'due_collect' || type === 'goods_settlement');
                 };
 
                 targetSelect.parentNode.insertBefore(displayDiv, targetSelect.nextSibling);
@@ -3478,7 +3479,7 @@ window.openNewSale = function() {
 </script>
 <script>
 /* অটো-আপডেট: নতুন ভার্সন লাইভ হলে নিজে থেকে রিলোড (2026-12-21) */
-(function(){ var APP_VERSION='2.9.45'; window.APP_VERSION=APP_VERSION;
+(function(){ var APP_VERSION='2.9.47'; window.APP_VERSION=APP_VERSION;
 function newer(a,b){var x=a.split('.').map(Number),y=b.split('.').map(Number);for(var i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i];}return false;}
 window.__isNewerVersion=newer;
 function modalOpen(){var ms=document.querySelectorAll('.modal');for(var i=0;i<ms.length;i++){if(ms[i].style.display&&ms[i].style.display!=='none')return true;}return false;}
