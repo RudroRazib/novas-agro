@@ -678,7 +678,7 @@ body.modal-open {
           <div class="feature-card" onclick="switchView('cashBook')"><div class="fc-icon" style="background:linear-gradient(135deg,#059669,#047857);"><i class="fa-solid fa-book"></i></div><div class="fc-title">ক্যাশবুক</div></div>
         </div>
       </div>
-    <div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.8.49 (2026-12-23 20:31)</div></section>
+    <div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.8.51 (2026-12-25 18:07)</div></section>
 
     <div class="glass-content" id="otherViewsContainer" style="display:none;">
       <section id="totalSales" class="view"><div class="section-title">মোট সেলস <button class="btn-add" onclick="switchView('dashboard')" style="background:#F1F5F9; color:#475569; box-shadow:none;">← ফিরে যান</button></div><input type="text" id="totalSalesSearchInput" placeholder="🔍 কাস্টমার বা ইনভয়েস সার্চ করুন..." oninput="renderTotalSales(this.value)"><div id="totalSalesList" style="display:flex; flex-direction:column; gap:10px;"></div></section>
@@ -695,7 +695,7 @@ body.modal-open {
       <section id="dues" class="view"><div class="section-title">দেনা-পাওনা <button class="btn-add" onclick="switchView('dashboard')" style="background:#F1F5F9; color:#475569; box-shadow:none;">← ফিরে যান</button></div><div style="margin-bottom: 25px;"><h4 style="color: var(--red); font-size: 16px; margin-bottom: 10px;"><i class="fa-solid fa-arrow-up"></i> পাওনা (পাবো)</h4><div class="table-wrap"><table style="min-width: 100%;"><thead><tr><th>পার্টির নাম</th><th style="text-align:right;">পরিমাণ</th></tr></thead><tbody id="receivableListBody"></tbody></table></div></div><div><h4 style="color: var(--orange); font-size: 16px; margin-bottom: 10px;"><i class="fa-solid fa-arrow-down"></i> দেনা (দিবো)</h4><div class="table-wrap"><table style="min-width: 100%;"><thead><tr><th>সাপ্লায়ারের নাম</th><th style="text-align:right;">পরিমাণ</th></tr></thead><tbody id="payableListBody"></tbody></table></div></div></section>
       <section id="parties" class="view"><div class="section-title">পার্টি লিস্ট <button class="btn-add" onclick="openForm('party')">+ নতুন</button></div><input type="text" id="partySearchInput" placeholder="🔍 পার্টির নাম, ফোন বা ঠিকানা দিয়ে সার্চ করুন..." oninput="renderParties(this.value)"><div id="partyFilterInfo" style="margin:8px 0 0;"></div><div id="partiesTable"></div></section>
       <section id="suppliers" class="view"><div class="section-title">সাপ্লায়ার লিস্ট</div><div id="suppliersTable"></div></section>
-      <section id="products" class="view"><div class="section-title">পণ্য ও স্টক</div><input type="text" id="productSearchInput" placeholder="🔍 পণ্যের নাম, কোড বা সাপ্লায়ার সার্চ করুন..." oninput="renderProducts(this.value)"><div id="diagLine" style="text-align:center;color:#94A3B8;font-size:11px;padding:8px 0 2px;">লোড হচ্ছে…</div><div id="productsList"></div><div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.8.49 (2026-12-23 20:31)</div></section>
+      <section id="products" class="view"><div class="section-title">পণ্য ও স্টক</div><input type="text" id="productSearchInput" placeholder="🔍 পণ্যের নাম, কোড বা সাপ্লায়ার সার্চ করুন..." oninput="renderProducts(this.value)"><div id="diagLine" style="text-align:center;color:#94A3B8;font-size:11px;padding:8px 0 2px;">লোড হচ্ছে…</div><div id="productsList"></div><div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.8.51 (2026-12-25 18:07)</div></section>
       <section id="users" class="view"><div class="section-title">ইউজার (SR)</div><div id="srTable"></div></section>
       <section id="delivery" class="view">
         <div class="section-title">ডেলিভারি ট্র্যাকিং <button class="btn-add" onclick="switchView('dashboard')" style="background:#F1F5F9; color:#475569; box-shadow:none;">← ফিরে যান</button></div>
@@ -709,7 +709,7 @@ body.modal-open {
       </section>
       <section id="srPerformance" class="view">
         <div class="section-title">SR পারফরম্যান্স <button class="btn-add" onclick="switchView('dashboard')" style="background:#F1F5F9; color:#475569; box-shadow:none;">← ফিরে যান</button></div>
-        <select id="srDateRange" onchange="renderSRPerformance(this.value)" style="width:100%; padding:14px 15px; border-radius:14px; border:1px solid #e2e8f0; font-size:14px; margin-bottom:15px; outline:none; background:white;"><option value="today">আজ</option><option value="week">শেষ ৭ দিন</option><option value="month" selected>শেষ ৩০ দিন</option><option value="3month">শেষ ৩ মাস</option><option value="year">শেষ ১ বছর</option><option value="all">সব সময়</option></select>
+        <select id="srDateRange" onchange="renderSRPerformance(this.value)" style="width:100%; padding:14px 15px; border-radius:14px; border:1px solid #e2e8f0; font-size:14px; margin-bottom:15px; outline:none; background:white;"><option value="today">আজ</option><option value="week">শেষ ৭ দিন</option><option value="calMonth">এই মাস</option><option value="lastCalMonth">গত মাস</option><option value="month" selected>শেষ ৩০ দিন</option><option value="3month">শেষ ৩ মাস</option><option value="calYear">এই বছর</option><option value="lastCalYear">গত বছর</option><option value="year">শেষ ১ বছর</option><option value="all">সব সময়</option></select>
         <div id="srPerformanceContent"></div>
       </section>
       <section id="forecast" class="view"><div class="section-title">বিক্রয় পূর্বাভাস <button class="btn-add" onclick="switchView('dashboard')" style="background:#F1F5F9; color:#475569; box-shadow:none;">← ফিরে যান</button></div><div id="forecastContent"></div></section>
@@ -756,7 +756,7 @@ body.modal-open {
       <div class="side-menu-item" onclick="switchView('users')"><div class="side-menu-left"><i class="fa-solid fa-user-tie"></i> ইউজার (SR)</div></div>
       <div class="side-menu-item" onclick="logoutUser()" style="color: var(--red);"><div class="side-menu-left"><i class="fa-solid fa-right-from-bracket" style="color:var(--red)"></i> লগআউট</div></div>
     </div>
-    <div class="version-text">Novas Agro SR | ভার্সন: ২.৮.৪৯</div>
+    <div class="version-text">Novas Agro SR | ভার্সন: ২.৮.৫১</div>
   </aside>
 
   <div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">তথ্য দিন</h3><button class="close-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></div><form id="dataForm" autocomplete="off"><div id="formFields"></div><div class="form-actions"><button type="button" class="btn-cancel" onclick="closeModal()">বাতিল</button><button type="submit" class="btn-submit" id="submitBtn">সংরক্ষণ</button></div></form></div></div>
@@ -1526,6 +1526,7 @@ hideNSCustomerList(); window.currentSaleItems = txn.items ? JSON.parse(JSON.stri
     if (!party || !phone) return false;
     const old = document.getElementById('dueSmsModal'); if (old) old.remove();
     const msg = customMsg || window.dueSmsText(amount, remaining);
+    window._dueSmsMsg = msg;
     const wrap = document.createElement('div');
     wrap.id = 'dueSmsModal';
     wrap.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
@@ -1533,7 +1534,9 @@ hideNSCustomerList(); window.currentSaleItems = txn.items ? JSON.parse(JSON.stri
       + '<div style="font-size:18px;font-weight:700;margin-bottom:6px;">📩 SMS পাঠাবেন?</div>'
       + '<div style="font-size:14px;color:#555;margin-bottom:12px;">' + esc(party.name || '') + ' (' + esc(phone) + ')</div>'
       + '<div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:14px;font-size:15px;line-height:1.6;margin-bottom:16px;">' + esc(msg) + '</div>'
-      + '<a href="sms:' + phone + '?&body=' + encodeURIComponent(msg) + '" style="display:block;text-align:center;background:#16A34A;color:#fff;font-size:16px;font-weight:700;padding:14px;border-radius:12px;text-decoration:none;margin-bottom:10px;">SMS পাঠান</a>'
+      + '<a href="sms:' + phone + '?body=' + encodeURIComponent(msg) + '" style="display:block;text-align:center;background:#16A34A;color:#fff;font-size:16px;font-weight:700;padding:14px;border-radius:12px;text-decoration:none;margin-bottom:10px;">SMS পাঠান</a>'
+      + '<button onclick="window.copyDueSms()" style="width:100%;background:#EFF6FF;color:#1D4ED8;font-size:15px;font-weight:600;padding:13px;border:none;border-radius:12px;cursor:pointer;margin-bottom:10px;">মেসেজ কপি করুন</button>'
+      + '<div style="font-size:12px;color:#94A3B8;text-align:center;margin-bottom:10px;">SMS অ্যাপ না খুললে মেসেজ কপি করে নিজে পাঠিয়ে দিন</div>'
       + '<button onclick="document.getElementById(\'dueSmsModal\').remove()" style="width:100%;background:#F1F5F9;color:#334155;font-size:15px;font-weight:600;padding:13px;border:none;border-radius:12px;cursor:pointer;">বাদ দিন</button>'
       + '</div>';
     wrap.addEventListener('click', function(e) { if (e.target === wrap) wrap.remove(); });
@@ -1569,6 +1572,19 @@ hideNSCustomerList(); window.currentSaleItems = txn.items ? JSON.parse(JSON.stri
     const due = Math.max(0, calculatePartyDue(party));
     const msg = 'আসসালামু আলাইকুম। Novas Agro থেকে জানাচ্ছি, ' + dateStr + ' তারিখে আপনার কাছ থেকে ৳' + fmt(txn.amount || txn.paid) + ' আদায় পেয়েছি। আপনার বর্তমান বাকি ৳' + fmt(due) + '। ধন্যবাদ। - Novas Agro';
     window.showDueSmsPrompt(txn.partyId, Number(txn.amount || txn.paid || 0), due, msg);
+  };
+  window.copyDueSms = function() {
+    const msg = window._dueSmsMsg || '';
+    const done = function() { alert('মেসেজ কপি হয়েছে। SMS অ্যাপে গিয়ে পেস্ট করে পাঠিয়ে দিন।'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(msg).then(done).catch(function() { window._copyDueSmsFallback(msg); done(); }); }
+    else { window._copyDueSmsFallback(msg); done(); }
+  };
+  window._copyDueSmsFallback = function(msg) {
+    const ta = document.createElement('textarea');
+    ta.value = msg; ta.style.cssText = 'position:fixed;opacity:0;';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
   };
   window.bnDigits = function(s) { return String(s).replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)); };
   window.bnMoney = function(n) { return '৳ ' + window.bnDigits(Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })); };
@@ -1759,7 +1775,7 @@ hideNSCustomerList(); window.currentSaleItems = txn.items ? JSON.parse(JSON.stri
   overlay.addEventListener('click', () => { sidebar.classList.remove('open'); overlay.classList.remove('open'); });
   window.toggleNotifications = function() { alert('কোনো নতুন নোটিফিকেশন নেই!'); };
   document.querySelectorAll('.modal').forEach(modal => { modal.addEventListener('click', function(e) { if (e.target === this) { if (this.id === 'modal') window.closeModal(); else if (this.id === 'quickFormModal') window.closeQuickForm(); else if (this.id === 'actionMenuModal') window.closeActionMenu(); else if (this.id === 'addItemModal') window.closeAddItemModal(); else if (this.id === 'salesReturnItemModal') window.closeSalesReturnItemModal(); else if (this.id === 'newSaleModal') window.closeNewSale(); else if (this.id === 'invoiceModal') window.closeInvoiceModal(); else if (this.id === 'invoiceListModal') window.closeInvoiceList(); else if (this.id === 'productFilterModal') window.closeProductFilterModal(); else if (this.id === 'productSearchModal') window.closeProductSearchModal(); else this.classList.remove('open'); } }); });
-  window.getDateRange = function(range) { const now = new Date(); const _endD = new Date(); _endD.setHours(23, 59, 59, 999); const end = _endD.getTime(); const start = new Date(); switch(range) { case 'today': start.setHours(0,0,0,0); break; case 'week': start.setDate(now.getDate() - 7); start.setHours(0,0,0,0); break; case 'month': start.setDate(now.getDate() - 30); start.setHours(0,0,0,0); break; case '3month': start.setMonth(now.getMonth() - 3); start.setHours(0,0,0,0); break; case 'year': start.setFullYear(now.getFullYear() - 1); start.setHours(0,0,0,0); break; default: start.setFullYear(2000); start.setHours(0,0,0,0); } return { start: start.getTime(), end: end }; };
+  window.getDateRange = function(range) { const now = new Date(); const _endD = new Date(); _endD.setHours(23, 59, 59, 999); let end = _endD.getTime(); const start = new Date(); switch(range) { case 'today': start.setHours(0,0,0,0); break; case 'week': start.setDate(now.getDate() - 7); start.setHours(0,0,0,0); break; case 'calMonth': start.setDate(1); start.setHours(0,0,0,0); break; case 'lastCalMonth': start.setMonth(now.getMonth() - 1, 1); start.setHours(0,0,0,0); end = new Date(now.getFullYear(), now.getMonth(), 0, 23, 59, 59, 999).getTime(); break; case 'month': start.setDate(now.getDate() - 30); start.setHours(0,0,0,0); break; case '3month': start.setMonth(now.getMonth() - 3); start.setHours(0,0,0,0); break; case 'calYear': start.setMonth(0, 1); start.setHours(0,0,0,0); break; case 'lastCalYear': start.setFullYear(now.getFullYear() - 1, 0, 1); start.setHours(0,0,0,0); end = new Date(now.getFullYear() - 1, 11, 31, 23, 59, 59, 999).getTime(); break; case 'year': start.setFullYear(now.getFullYear() - 1); start.setHours(0,0,0,0); break; default: start.setFullYear(2000); start.setHours(0,0,0,0); } return { start: start.getTime(), end: end }; };
   window.currentDeliveryFilter = 'pending';
   window.filterDelivery = function(status) { window.currentDeliveryFilter = status; document.querySelectorAll('.delivery-tab').forEach(btn => { if (btn.dataset.status === status) { btn.style.background = 'var(--primary)'; btn.style.color = 'white'; btn.classList.add('active'); } else { btn.style.background = 'white'; btn.style.color = 'var(--text)'; btn.classList.remove('active'); } }); window.renderDelivery(); };
   window.renderDelivery = function() { const container = document.getElementById('deliveryList'); if (!container) return; let sales = window.db.transactions.filter(t => t.type === 'sales'); sales.sort((a, b) => new Date(b.date) - new Date(a.date)); const filterStatus = window.currentDeliveryFilter; sales = sales.filter(s => { const status = s.deliveryStatus || 'delivered'; return status === filterStatus; }); const statusMap = { pending: { label: '⏳ অপেক্ষমাণ', color: '#F59E0B', bg: '#FEF3C7', next: 'packed', nextLabel: 'প্যাক করুন' }, packed: { label: '📦 প্যাকড', color: '#3B82F6', bg: '#DBEAFE', next: 'shipped', nextLabel: 'শিপ করুন' }, shipped: { label: '🚚 শিপড', color: '#8B5CF6', bg: '#EDE9FE', next: 'delivered', nextLabel: 'ডেলিভারি সম্পন্ন' }, delivered: { label: '✅ সম্পন্ন', color: '#10B981', bg: '#D1FAE5', next: null, nextLabel: null } }; if (sales.length === 0) { container.innerHTML = `<div style="text-align:center; padding:40px 20px; color:#999;">কোনো "${statusMap[filterStatus].label}" ডেলিভারি নেই</div>`; return; } container.innerHTML = sales.map(s => { const party = window.db.parties.find(p => p.id === s.partyId); const pName = party ? party.name : 'Unknown'; const pPhone = party ? (party.phone || '') : ''; const status = s.deliveryStatus || 'delivered'; const st = statusMap[status]; const itemCount = Array.isArray(s.items) ? s.items.length : 0; const dateStr = new Date(s.date).toLocaleDateString('en-GB'); const actionBtn = st.next ? `<button onclick="updateDeliveryStatus('${s.id}', '${st.next}')" style="background: var(--primary); color:white; border:none; padding:8px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; width:100%; margin-top:8px;"><i class="fa-solid fa-arrow-right"></i> ${st.nextLabel}</button>` : ''; const revertBtn = status !== 'pending' ? `<button onclick="updateDeliveryStatus('${s.id}', 'pending')" style="background: #F1F5F9; color:var(--text-muted); border:1px solid #e2e8f0; padding:6px 10px; border-radius:6px; font-size:11px; cursor:pointer; margin-top:6px;">↺ রিসেট</button>` : ''; return `<div class="panel" style="background:white; margin-bottom:12px; padding:15px; border-left:4px solid ${st.color};"><div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;"><div><div style="font-weight:700; color:var(--primary); font-size:15px;">${s.invoiceNo || 'N/A'}</div><div style="font-size:13px; font-weight:600; margin-top:2px;">${esc(pName)}</div>${pPhone ? `<div style="font-size:11px; color:var(--text-muted);"><i class="fa-solid fa-phone"></i> ${esc(pPhone)}</div>` : ''}</div><span style="background:${st.bg}; color:${st.color}; padding:4px 10px; border-radius:12px; font-size:11px; font-weight:700;">${st.label}</span></div><div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); padding:8px 0; border-top:1px solid #f1f5f9; border-bottom:1px solid #f1f5f9; margin-bottom:8px;"><span><i class="fa-solid fa-box"></i> ${itemCount} আইটেম</span><span><i class="fa-solid fa-calendar"></i> ${dateStr}</span><span style="font-weight:700; color:var(--text);">৳ ${Number(s.total || 0).toFixed(2)}</span></div>${actionBtn}${revertBtn}</div>`; }).join(''); };
@@ -3122,7 +3138,7 @@ function makePartySelectSearchable(selectEl) {
 </script>
 <script>
 /* অটো-আপডেট: নতুন ভার্সন লাইভ হলে নিজে থেকে রিলোড (2026-12-21) */
-(function(){ var APP_VERSION='2.8.49'; window.APP_VERSION=APP_VERSION;
+(function(){ var APP_VERSION='2.8.51'; window.APP_VERSION=APP_VERSION;
 function newer(a,b){var x=a.split('.').map(Number),y=b.split('.').map(Number);for(var i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i];}return false;}
 window.__isNewerVersion=newer;
 function modalOpen(){var ms=document.querySelectorAll('.modal');for(var i=0;i<ms.length;i++){if(ms[i].style.display&&ms[i].style.display!=='none')return true;}return false;}
