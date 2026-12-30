@@ -66,7 +66,8 @@ function calcPartyDue(db, party) {
 
 /** অ্যাপের calculateSupplierDue()। */
 function calcSupplierDue(db, supplierId) {
-  let due = 0;
+  const sup = (db.suppliers || []).find((s) => s.id === supplierId);
+  let due = num(sup && sup.previousDue);
   (db.transactions || []).forEach((t) => {
     if (t.supplierId !== supplierId || t.isVoided) return;
     if (t.type === 'purchase') due += num(t.total) - num(t.paid);
@@ -270,6 +271,8 @@ async function runWithAdmin(admin, opts) {
           }
         }
         if (!sr.id && !sr.phone) { console.log('[' + bid + '] SR টোকেনের পরিচয় পাওয়া যায়নি (uid=' + uid + ') — বাদ।'); continue; }
+        const srExists = (bdb.srs || []).some((x) => (sr.id && x.id === sr.id) || (sr.phone && x.phone === sr.phone));
+        if (!srExists) { console.log('[' + bid + '] SR আর নেই (ডিলিট করা) — নোটিফিকেশন পাঠানো হলো না, টোকেন মুছে ফেলা হলো (uid=' + uid + ')'); try { await db.ref('fcmTokens/' + bid + '/' + uid).remove(); } catch (e) {} continue; }
       }
       let counts;
       try { counts = computeAlertsForBusiness(bdb, { isSR, sr, now }); }
