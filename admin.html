@@ -600,7 +600,7 @@ html.no-scroll, body.no-scroll {
           <div class="feature-card" onclick="switchView('srTargetsList')"><div class="fc-icon" style="background:linear-gradient(135deg,#F59E0B,#B45309);"><i class="fa-solid fa-bullseye"></i></div><div class="fc-title">SR টার্গেট</div></div>
         </div>
       </div>
-    <div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.9.65 (2026-12-30 16:23)</div></section>
+    <div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.9.66 (2027-01-02 15:33)</div></section>
 
     <div class="glass-content" id="otherViewsContainer" style="display:none;">
       <section id="notes" class="view"><div class="section-title">নোট <span style="display:flex; gap:8px;"><button class="btn-add" onclick="openNoteForm()">+ নতুন নোট</button><button class="btn-add" onclick="switchView('dashboard')" style="background:#F1F5F9; color:#475569; box-shadow:none;">← ফিরে যান</button></span></div><div id="notesList"></div></section>
@@ -684,7 +684,7 @@ html.no-scroll, body.no-scroll {
         <span class="back-btn" onclick="switchView('srTargetsList')"><i class="fa-solid fa-arrow-left"></i> SR লিস্টে ফিরে যান</span>
         <div id="srProfileContent"></div>
       </section>
-      <section id="products" class="view"><div class="section-title">পণ্য ও স্টক <button class="btn-add" onclick="openForm('product')">+ পণ্য</button></div><input type="text" id="productSearchInput" placeholder="🔍 সার্চ..." oninput="renderProducts(this.value)"><div id="diagLine" style="text-align:center;color:#94A3B8;font-size:11px;padding:8px 0 2px;">লোড হচ্ছে…</div><div id="productsList"></div><div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.9.65 (2026-12-30 16:23)</div></section>
+      <section id="products" class="view"><div class="section-title">পণ্য ও স্টক <button class="btn-add" onclick="openForm('product')">+ পণ্য</button></div><input type="text" id="productSearchInput" placeholder="🔍 সার্চ..." oninput="renderProducts(this.value)"><div id="diagLine" style="text-align:center;color:#94A3B8;font-size:11px;padding:8px 0 2px;">লোড হচ্ছে…</div><div id="productsList"></div><div style="text-align:center;color:#94A3B8;font-size:11px;padding:14px 0 6px;">সংস্করণ v2.9.66 (2027-01-02 15:33)</div></section>
       <section id="users" class="view"><div class="section-title">ইউজার (SR) <button class="btn-add" onclick="openForm('sr')">+ নতুন</button> <button class="btn-add" style="background:#0EA5E9;" onclick="repairSRLogins(this)">🔐 SR লগইন চালু করুন</button></div><div id="srTable"></div></section>
     </div>
   </main>
@@ -723,7 +723,7 @@ html.no-scroll, body.no-scroll {
       <div class="side-menu-item" onclick="switchView('settings')"><div class="side-menu-left"><i class="fa-solid fa-gear"></i> সেটিংস</div></div>
       <div class="side-menu-item" onclick="logoutUser()" style="color: var(--red);"><div class="side-menu-left"><i class="fa-solid fa-right-from-bracket" style="color:var(--red)"></i> লগআউট</div></div>
     </div>
-    <div class="version-text">Novas Agro | ভার্সন: ২.৯.৬৫</div>
+    <div class="version-text">Novas Agro | ভার্সন: ২.৯.৬৬</div>
   </aside>
 
   <div class="modal" id="modal"><div class="modal-box"><div class="modal-head"><h3 id="modalTitle">তথ্য দিন</h3><button class="close-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></div><form id="dataForm" autocomplete="off"><div id="formFields"></div><div class="form-actions"><button type="button" class="btn-cancel" onclick="closeModal()">বাতিল</button><button type="submit" class="btn-submit" id="submitBtn">সংরক্ষণ</button></div></form></div></div>
@@ -784,6 +784,7 @@ html.no-scroll, body.no-scroll {
     <input type="hidden" id="srTargetPinSRId">
     <div class="form-group"><label>মাস সিলেক্ট করুন (চলতি বা ভবিষ্যৎ)</label><input type="month" id="srTargetPinMonth"></div>
     <div class="form-group"><label>মাসিক টার্গেট (৳)</label><input type="number" id="srTargetPinAmount" placeholder="যেমন: 100000" min="0"></div>
+    <div class="form-group"><label>মাসিক বাকি আদায়ের টার্গেট (৳)</label><input type="number" id="srTargetPinCollectionAmount" placeholder="যেমন: 50000" min="0"></div>
     <div class="form-group"><label>🔒 আপনার পাসওয়ার্ড (PIN)</label><input type="password" id="srTargetPinPassword" placeholder="টার্গেট সেভ করতে পাসওয়ার্ড দিন"></div>
     <div id="srTargetPinExistingList" style="margin-bottom:15px; font-size:13px;"></div>
     <div class="form-actions"><button type="button" class="btn-cancel" onclick="closeSRTargetPinModal()">বাতিল</button><button type="button" class="btn-submit" onclick="saveSRTargetWithPIN()">সেভ করুন</button></div>
@@ -2090,6 +2091,13 @@ html.no-scroll, body.no-scroll {
         ${!isDone && daysLeft > 0 ? `<div style="background:rgba(255,255,255,0.6); padding:8px; border-radius:8px; margin-top:10px; text-align:center; font-size:12px; color:#78350F;"><i class="fa-solid fa-calendar-day"></i> দৈনিক প্রয়োজন: <strong>৳ ${dailyNeeded.toFixed(0)}</strong> • বাকি ${daysLeft} দিন</div>` : ''}
         ${currentStats.voidedCount > 0 ? `<div style="background:rgba(220,38,38,0.1); padding:6px 10px; border-radius:6px; margin-top:8px; text-align:center; font-size:11px; color:#DC2626;"><i class="fa-solid fa-ban"></i> ${currentStats.voidedCount}টি লেনদেন বাতিল হয়েছে</div>` : ''}
       </div>`;
+      if (Number(currentTarget.collectionAmount) > 0) { const cAmt = Number(currentTarget.collectionAmount); const cPct = Math.min(100, (monthCollections / cAmt) * 100); const cRemain = Math.max(0, cAmt - monthCollections); const cDone = monthCollections >= cAmt;
+        html += `<div class="panel" style="background:linear-gradient(135deg,${cDone ? '#F0FDF4,#DCFCE7' : '#ECFDF5,#D1FAE5'}); border:1px solid #6EE7B7; padding:16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:8px;"><span style="font-size:12px; font-weight:700; color:#065F46;">${cDone ? '✅ বাকি আদায়ের টার্গেট অর্জিত' : 'চলমান বাকি আদায়ের টার্গেট'}</span><span style="font-size:11px; color:#065F46;">${daysPassed}/${daysInMonth} দিন</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;"><div><div style="font-size:10px; color:#065F46;">টার্গেট</div><div style="font-size:18px; font-weight:800; color:#065F46;">৳ ${cAmt.toLocaleString('en-US')}</div></div><div style="text-align:right;"><div style="font-size:10px; color:#065F46;">অর্জিত</div><div style="font-size:18px; font-weight:800; color:${cDone ? '#065F46' : '#DC2626'};">৳ ${monthCollections.toLocaleString('en-US')}</div></div></div>
+        <div style="height:10px; background:rgba(255,255,255,0.7); border-radius:5px; overflow:hidden; margin-bottom:8px;"><div style="height:100%; width:${cPct}%; background:linear-gradient(90deg,#10B981,#059669);"></div></div>
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:#065F46; font-weight:600;"><span>${cPct.toFixed(1)}%</span>${!cDone ? `<span>বাকি: ৳ ${cRemain.toLocaleString('en-US')}</span>` : '<span>সম্পূর্ণ অর্জিত</span>'}</div>
+      </div>`; }
     }
     if (myTargets.length > 0) {
       html += `<div style="font-weight:700; color:var(--primary); margin:15px 0 10px; font-size:14px;"><i class="fa-solid fa-bullseye"></i> সব মাসের টার্গেট (${myTargets.length})</div>`;
@@ -2109,7 +2117,8 @@ html.no-scroll, body.no-scroll {
     document.getElementById('srTargetPinPassword').value = '';
     const existing = window.db.srTargets.find(t => t.srId === srId && t.month === currentMonth);
     document.getElementById('srTargetPinAmount').value = existing ? existing.amount : '';
-    document.getElementById('srTargetPinMonth').onchange = () => { const month = document.getElementById('srTargetPinMonth').value; if (!month) return; const ex = window.db.srTargets.find(t => t.srId === srId && t.month === month); document.getElementById('srTargetPinAmount').value = ex ? ex.amount : ''; refreshSRTargetPinExistingList(srId); };
+    document.getElementById('srTargetPinCollectionAmount').value = existing && existing.collectionAmount ? existing.collectionAmount : '';
+    document.getElementById('srTargetPinMonth').onchange = () => { const month = document.getElementById('srTargetPinMonth').value; if (!month) return; const ex = window.db.srTargets.find(t => t.srId === srId && t.month === month); document.getElementById('srTargetPinAmount').value = ex ? ex.amount : ''; document.getElementById('srTargetPinCollectionAmount').value = ex && ex.collectionAmount ? ex.collectionAmount : ''; refreshSRTargetPinExistingList(srId); };
     refreshSRTargetPinExistingList(srId);
     document.getElementById('srTargetPinModal').classList.add('open');
   };
@@ -2123,12 +2132,12 @@ html.no-scroll, body.no-scroll {
   window.deleteSRTargetAndRefresh = function(srId, month) { if (!confirm('এই টার্গেট ডিলিট করবেন?')) return; dbRef('srTargets/' + srId + '_' + month).remove().then(() => { logActivity('SR টার্গেট', `${srId} এর ${month} মাসের টার্গেট ডিলিট।`); openSRProfile(srId); }); };
   window.closeSRTargetPinModal = function() { document.getElementById('srTargetPinModal').classList.remove('open'); };
   window.saveSRTargetWithPIN = function() {
-    const srId = document.getElementById('srTargetPinSRId').value; const month = document.getElementById('srTargetPinMonth').value; const amount = Number(document.getElementById('srTargetPinAmount').value); const password = document.getElementById('srTargetPinPassword').value;
+    const srId = document.getElementById('srTargetPinSRId').value; const month = document.getElementById('srTargetPinMonth').value; const amount = Number(document.getElementById('srTargetPinAmount').value); const collectionAmount = Number(document.getElementById('srTargetPinCollectionAmount').value) || 0; const password = document.getElementById('srTargetPinPassword').value;
     if (!srId) return alert('SR পাওয়া যায়নি!'); if (!month) return alert('মাস সিলেক্ট!'); if (isNaN(amount) || amount <= 0) return alert('সঠিক টার্গেট এমাউন্ট দিন!'); if (!password) return alert('পাসওয়ার্ড (PIN) দিন!');
     const user = auth.currentUser; const cred = firebase.auth.EmailAuthProvider.credential(user.email, password);
     user.reauthenticateWithCredential(cred).then(() => {
       const sr = window.db.srs.find(s => s.id === srId); const targetId = srId + '_' + month;
-      dbRef('srTargets/' + targetId).set({ srId: srId, srName: sr ? sr.name : '', srPhone: sr ? sr.phone : '', month: month, amount: amount, updatedAt: new Date().toISOString(), updatedBy: currentUserEmail, updatedByName: window.currentUserName }).then(() => {
+      dbRef('srTargets/' + targetId).set({ srId: srId, srName: sr ? sr.name : '', srPhone: sr ? sr.phone : '', month: month, amount: amount, collectionAmount: collectionAmount, updatedAt: new Date().toISOString(), updatedBy: currentUserEmail, updatedByName: window.currentUserName }).then(() => {
         logActivity('SR টার্গেট', `${sr ? sr.name : srId} এর ${month} মাসের টার্গেট ৳${amount.toLocaleString('en-US')} সেট।`);
         alert('✅ টার্গেট সেভ হয়েছে!'); closeSRTargetPinModal(); openSRProfile(srId);
       });
@@ -3610,7 +3619,7 @@ window.openNewSale = function() {
 </script>
 <script>
 /* অটো-আপডেট: নতুন ভার্সন লাইভ হলে নিজে থেকে রিলোড (2026-12-21) */
-(function(){ var APP_VERSION='2.9.65'; window.APP_VERSION=APP_VERSION;
+(function(){ var APP_VERSION='2.9.66'; window.APP_VERSION=APP_VERSION;
 function newer(a,b){var x=a.split('.').map(Number),y=b.split('.').map(Number);for(var i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i];}return false;}
 window.__isNewerVersion=newer;
 function modalOpen(){var ms=document.querySelectorAll('.modal');for(var i=0;i<ms.length;i++){if(ms[i].style.display&&ms[i].style.display!=='none')return true;}return false;}
